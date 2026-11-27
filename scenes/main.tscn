@@ -1,0 +1,19 @@
+[gd_scene load_steps=2 format=3 uid="uid://d1qnnpj37x0bq"]
+
+[ext_resource type="Script" path="res://scripts/game_manager.gd" id="1_2b8pq"]
+
+[node name="Main" type="Node2D"]
+script = ExtResource("1_2b8pq")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="UI" type="Control" parent="CanvasLayer"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="Label" type="Label" parent="CanvasLayer/UI"]
+anchor_right = 0.5
+anchor_bottom = 0.1
+text = "Projectyle - Loading..."
+horizontal_alignment = 1
+vertical_alignment = 1

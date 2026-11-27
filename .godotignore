@@ -1,0 +1,6 @@
+# Godot Import Configuration
+# This file ensures consistent asset handling across the project
+
+[remap]
+
+[importer_defaults]

@@ -1,0 +1,16 @@
+.godot/
+*.import
+export.cfg
+export_presets.cfg
+*.exe
+*.dll
+*.so
+*.dylib
+.DS_Store
+*.swp
+*.swo
+*~
+.vscode/
+.idea/
+*.iml
+node_modules/
