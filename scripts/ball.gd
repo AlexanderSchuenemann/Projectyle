@@ -1,11 +1,18 @@
 extends CharacterBody2D
 
 # Constants
-const RADIUS: float = 5.0
+const RADIUS: float = 13.0  # Ball radius in pixels (26px diameter, half of player)
+const BALL_DIAMETER: float = 26.0  # Half of player (53 / 2)
 const FRICTION: float = 0.98
 const ELASTICITY: float = 0.85
 const MAX_SPEED: float = 600.0
 const DAMPING: float = 0.02
+
+# Sprite scaling (adjust based on original sprite size)
+# If 512×512 original: 26 / 512 = 0.0508
+# If 256×256 original: 26 / 256 = 0.1016
+# If 128×128 original: 26 / 128 = 0.203
+const SPRITE_SCALE: float = 0.0508  # Adjust if sprite appears wrong
 
 # Physics properties
 var ball_velocity: Vector2 = Vector2.ZERO
@@ -41,7 +48,7 @@ func _ready() -> void:
 	var sprite_path = "res://assets/sprites/Ball.png"
 	sprite_2d.texture = load(sprite_path)
 	sprite_2d.centered = true
-	sprite_2d.scale = Vector2(1.0, 1.0)  # Full scale - ball sprite should be ~10px
+	sprite_2d.scale = Vector2(SPRITE_SCALE, SPRITE_SCALE)  # Use constant for easy adjustment
 	add_child(sprite_2d)
 	
 	# Set z-index for rendering

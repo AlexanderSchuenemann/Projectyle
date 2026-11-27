@@ -1,8 +1,16 @@
 extends CharacterBody2D
 
 # Constants
-const RADIUS: float = 10.0
+const RADIUS: float = 26.5  # Player radius in pixels (53px diameter)
+const PLAYER_DIAMETER: float = 53.0  # Raum 800 / 15
 const BOOST_FORCE: float = 1000.0
+
+# Sprite scaling (adjust based on original sprite size)
+# Original sprite size / desired size = scale factor
+# If 1024×1024 original: 53 / 1024 = 0.0518
+# If 512×512 original: 53 / 512 = 0.1035
+# If 256×256 original: 53 / 256 = 0.207
+const SPRITE_SCALE: float = 0.0518  # Adjust if sprites appear wrong
 
 # Physics properties
 var player_velocity: Vector2 = Vector2.ZERO
@@ -53,7 +61,7 @@ func _ready() -> void:
 	var sprite_path = "res://assets/sprites/%s.png" % sprite_filename
 	sprite_2d.texture = load(sprite_path)
 	sprite_2d.centered = true
-	sprite_2d.scale = Vector2(1.0, 1.0)  # Full scale - sprite should be ~20px
+	sprite_2d.scale = Vector2(SPRITE_SCALE, SPRITE_SCALE)  # Use constant for easy adjustment
 	add_child(sprite_2d)
 	
 	# Set z-index for rendering
