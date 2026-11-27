@@ -52,7 +52,7 @@ func _initialize_systems() -> void:
 	room_manager = preload("res://scripts/room_manager.gd").new()
 	room_manager.name = "RoomManager"
 	add_child(room_manager)
-	await room_manager.tree_entered
+	await get_tree().process_frame
 	print("✓ RoomManager created and initialized")
 	
 	# Create Ball SECOND
@@ -60,7 +60,7 @@ func _initialize_systems() -> void:
 	ball.name = "Ball"
 	ball.room_manager = room_manager  # Set reference BEFORE add_child
 	add_child(ball)
-	await ball.tree_entered
+	await get_tree().process_frame
 	print("✓ Ball created at position: %s" % ball.position)
 	
 	# Create PlayerManager THIRD
@@ -69,7 +69,7 @@ func _initialize_systems() -> void:
 	player_manager.ball = ball  # Set references BEFORE add_child
 	player_manager.room_manager = room_manager
 	add_child(player_manager)
-	await player_manager.tree_entered
+	await get_tree().process_frame
 	print("✓ PlayerManager created with %d players" % player_manager.players.size())
 	
 	# Create CameraController LAST
@@ -78,7 +78,7 @@ func _initialize_systems() -> void:
 	camera_controller.ball = ball  # Set reference BEFORE add_child
 	camera_controller.room_manager = room_manager
 	add_child(camera_controller)
-	await camera_controller.tree_entered
+	await get_tree().process_frame
 	print("✓ CameraController created")
 
 func _connect_signals() -> void:
