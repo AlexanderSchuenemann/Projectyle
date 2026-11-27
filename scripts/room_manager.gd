@@ -1,7 +1,7 @@
 extends Node2D
 
 # Constants
-const ROOM_SIZE: Vector2 = Vector2(800, 800)
+const ROOM_SIZE: Vector2 = Vector2(1200, 1200)  # Increased from 800×800
 const ROOM_MARGIN: float = 20.0
 
 # Room data
@@ -55,62 +55,62 @@ func _process(_delta: float) -> void:
 func load_rooms() -> void:
 	print("Loading rooms...")
 	
-	# Central Room (4 goals) - Center: (800, 800)
-	var central = _create_room("center", Vector2(800, 800))
-	central.goals.append(_create_goal("center_top", Vector2(1200, 820), Vector2(100, 20), 1))
-	central.goals.append(_create_goal("center_bottom", Vector2(1200, 1780), Vector2(100, 20), 0))
-	central.goals.append(_create_goal("center_left", Vector2(820, 1200), Vector2(20, 100), 3))
-	central.goals.append(_create_goal("center_right", Vector2(1780, 1200), Vector2(20, 100), 2))
+	# Central Room (4 goals) - Center: (1200, 1200)
+	var central = _create_room("center", Vector2(1200, 1200))
+	central.goals.append(_create_goal("center_top", Vector2(1200, 1220), Vector2(100, 20), 1))
+	central.goals.append(_create_goal("center_bottom", Vector2(1200, 2180), Vector2(100, 20), 0))
+	central.goals.append(_create_goal("center_left", Vector2(1220, 1200), Vector2(20, 100), 3))
+	central.goals.append(_create_goal("center_right", Vector2(2180, 1200), Vector2(20, 100), 2))
 	rooms["center"] = central
-	print("✓ Central room loaded at (800, 800)")
+	print("✓ Central room loaded at (1200, 1200)")
 	
-	# Top Room - Top: (800, 0)
-	var top = _create_room("top", Vector2(800, 0))
+	# Top Room - Top: (1200, 0)
+	var top = _create_room("top", Vector2(1200, 0))
 	top.goals.append(_create_goal("top_goal", Vector2(1200, 20), Vector2(100, 20), 1))
 	var top_door = Door.new()
 	top_door.from_room = "top"
 	top_door.to_room = "center"
-	top_door.position = Vector2(1200, 780)
+	top_door.position = Vector2(1200, 1180)
 	top_door.size = Vector2(100, 20)
 	top.doors.append(top_door)
 	rooms["top"] = top
-	print("✓ Top room loaded at (800, 0)")
+	print("✓ Top room loaded at (1200, 0)")
 	
-	# Right Room - Right: (1600, 800)
-	var right = _create_room("right", Vector2(1600, 800))
-	right.goals.append(_create_goal("right_goal", Vector2(2380, 1200), Vector2(20, 100), 2))
+	# Right Room - Right: (2400, 1200)
+	var right = _create_room("right", Vector2(2400, 1200))
+	right.goals.append(_create_goal("right_goal", Vector2(3380, 1200), Vector2(20, 100), 2))
 	var right_door = Door.new()
 	right_door.from_room = "right"
 	right_door.to_room = "center"
-	right_door.position = Vector2(1620, 1200)
+	right_door.position = Vector2(2420, 1200)
 	right_door.size = Vector2(20, 100)
 	right.doors.append(right_door)
 	rooms["right"] = right
-	print("✓ Right room loaded at (1600, 800)")
+	print("✓ Right room loaded at (2400, 1200)")
 	
-	# Left Room - Left: (0, 800)
-	var left = _create_room("left", Vector2(0, 800))
+	# Left Room - Left: (0, 1200)
+	var left = _create_room("left", Vector2(0, 1200))
 	left.goals.append(_create_goal("left_goal", Vector2(20, 1200), Vector2(20, 100), 3))
 	var left_door = Door.new()
 	left_door.from_room = "left"
 	left_door.to_room = "center"
-	left_door.position = Vector2(780, 1200)
+	left_door.position = Vector2(980, 1200)
 	left_door.size = Vector2(20, 100)
 	left.doors.append(left_door)
 	rooms["left"] = left
-	print("✓ Left room loaded at (0, 800)")
+	print("✓ Left room loaded at (0, 1200)")
 	
-	# Bottom Room - Bottom: (800, 1600)
-	var bottom = _create_room("bottom", Vector2(800, 1600))
-	bottom.goals.append(_create_goal("bottom_goal", Vector2(1200, 1620), Vector2(100, 20), 0))
+	# Bottom Room - Bottom: (1200, 2400)
+	var bottom = _create_room("bottom", Vector2(1200, 2400))
+	bottom.goals.append(_create_goal("bottom_goal", Vector2(1200, 2420), Vector2(100, 20), 0))
 	var bottom_door = Door.new()
 	bottom_door.from_room = "bottom"
 	bottom_door.to_room = "center"
-	bottom_door.position = Vector2(1200, 1620)
+	bottom_door.position = Vector2(1200, 2420)
 	bottom_door.size = Vector2(100, 20)
 	bottom.doors.append(bottom_door)
 	rooms["bottom"] = bottom
-	print("✓ Bottom room loaded at (800, 1600)")
+	print("✓ Bottom room loaded at (1200, 2400)")
 	
 	print("All rooms loaded successfully!")
 
@@ -163,11 +163,11 @@ func _create_room(room_name: String, room_position: Vector2):
 	
 	# Add Walls sprite overlay for center room - REPLACE WITH PROGRAMMATIC GRAPHICS
 	if room_name == "center":
-		# Draw gray border/walls around room
+		# Draw gray border/walls around room (fully transparent - only structure)
 		var walls_rect = ColorRect.new()
 		walls_rect.position = room_position
 		walls_rect.size = ROOM_SIZE
-		walls_rect.color = Color(0.5, 0.5, 0.5, 0.8)  # Gray with transparency
+		walls_rect.color = Color(0.5, 0.5, 0.5, 0.0)  # Fully transparent (alpha 0)
 		walls_rect.z_index = 4
 		add_child(walls_rect)
 		
@@ -183,7 +183,7 @@ func _create_room(room_name: String, room_position: Vector2):
 	
 	return room
 
-func _add_door_visual(position: Vector2, direction: String) -> void:
+func _add_door_visual(door_position: Vector2, direction: String) -> void:
 	# Draw visual door markers (open circles at door positions)
 	var door_size = 30
 	
@@ -192,19 +192,19 @@ func _add_door_visual(position: Vector2, direction: String) -> void:
 	
 	match direction:
 		"top":
-			door_marker.position = position - Vector2(door_size, door_size)
+			door_marker.position = door_position - Vector2(door_size, door_size)
 		"bottom":
-			door_marker.position = position - Vector2(door_size, door_size)
+			door_marker.position = door_position - Vector2(door_size, door_size)
 		"left":
-			door_marker.position = position - Vector2(door_size, door_size)
+			door_marker.position = door_position - Vector2(door_size, door_size)
 		"right":
-			door_marker.position = position - Vector2(door_size, door_size)
+			door_marker.position = door_position - Vector2(door_size, door_size)
 	
 	door_marker.color = Color(0.3, 0.7, 0.3, 0.6)  # Green semi-transparent for doors
 	door_marker.z_index = 3
 	add_child(door_marker)
 	
-	print("Door added at: %s (%s)" % [position, direction])
+	print("Door added at: %s (%s)" % [door_position, direction])
 
 func _create_goal(zone_id: String, position: Vector2, size: Vector2, team: int):
 	var goal = Goal.new()
