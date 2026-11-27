@@ -19,6 +19,13 @@ func _ready() -> void:
 	zoom = Vector2(1.0, 1.0)
 	enabled = true
 	
+	# Initialize camera position to ball if available
+	if ball != null:
+		current_position = ball.global_position
+		desired_position = ball.global_position
+		global_position = current_position
+		print("CameraController: Initialized to ball at ", ball.global_position)
+	
 	print("CameraController: Ready!")
 
 func _process(_delta: float) -> void:

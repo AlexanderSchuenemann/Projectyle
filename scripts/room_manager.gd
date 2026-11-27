@@ -161,17 +161,50 @@ func _create_room(room_name: String, room_position: Vector2):
 		wall_rect.z_index = -5
 		add_child(wall_rect)
 	
-	# Add Walls sprite overlay for center room
+	# Add Walls sprite overlay for center room - REPLACE WITH PROGRAMMATIC GRAPHICS
 	if room_name == "center":
-		var walls_sprite = Sprite2D.new()
-		walls_sprite.texture = load("res://assets/gamefield/Walls.png")
-		walls_sprite.centered = true
-		walls_sprite.position = room_position + ROOM_SIZE / 2
-		walls_sprite.scale = Vector2(1, 1)
-		walls_sprite.z_index = 5  # Over players and ball
-		add_child(walls_sprite)
+		# Draw gray border/walls around room
+		var walls_rect = ColorRect.new()
+		walls_rect.position = room_position
+		walls_rect.size = ROOM_SIZE
+		walls_rect.color = Color(0.5, 0.5, 0.5, 0.8)  # Gray with transparency
+		walls_rect.z_index = 4
+		add_child(walls_rect)
+		
+		# Draw 4 doors with rounded corners (using Circle shapes as visual guides)
+		# Top Door
+		_add_door_visual(room, room_position + Vector2(ROOM_SIZE.x / 2, 0), "top")
+		# Bottom Door  
+		_add_door_visual(room, room_position + Vector2(ROOM_SIZE.x / 2, ROOM_SIZE.y), "bottom")
+		# Left Door
+		_add_door_visual(room, room_position + Vector2(0, ROOM_SIZE.y / 2), "left")
+		# Right Door
+		_add_door_visual(room, room_position + Vector2(ROOM_SIZE.x, ROOM_SIZE.y / 2), "right")
 	
 	return room
+
+func _add_door_visual(room: Node, position: Vector2, direction: String) -> void:
+	# Draw visual door markers (open circles at door positions)
+	var door_size = 30
+	
+	var door_marker = ColorRect.new()
+	door_marker.size = Vector2(door_size * 2, door_size * 2)
+	
+	match direction:
+		"top":
+			door_marker.position = position - Vector2(door_size, door_size)
+		"bottom":
+			door_marker.position = position - Vector2(door_size, door_size)
+		"left":
+			door_marker.position = position - Vector2(door_size, door_size)
+		"right":
+			door_marker.position = position - Vector2(door_size, door_size)
+	
+	door_marker.color = Color(0.3, 0.7, 0.3, 0.6)  # Green semi-transparent for doors
+	door_marker.z_index = 3
+	add_child(door_marker)
+	
+	print("Door added at: %s (%s)" % [position, direction])
 
 func _create_goal(zone_id: String, position: Vector2, size: Vector2, team: int):
 	var goal = Goal.new()

@@ -53,13 +53,23 @@ func _ready() -> void:
 	var sprite_path = "res://assets/sprites/%s.png" % sprite_filename
 	sprite_2d.texture = load(sprite_path)
 	sprite_2d.centered = true
-	sprite_2d.scale = Vector2(0.5, 0.5)  # Scale to fit 20px diameter
+	sprite_2d.scale = Vector2(1.0, 1.0)  # Full scale - sprite should be ~20px
 	add_child(sprite_2d)
+	
+	# Set z-index for rendering
+	z_index = 1
 	
 	# Set default attributes if not set
 	if attributes == null:
 		attributes = preload("res://scripts/player_attributes.gd").new()
 	
+	# DEBUG OUTPUT
+	print("=== PLAYER DEBUG ===")
+	print("Player spawned at: ", position)
+	print("Sprite loaded: ", sprite_2d.texture)
+	print("Sprite scale: ", sprite_2d.scale)
+	print("Player z_index: ", z_index)
+	print("Player name: ", name)
 	print("Player %d (Team %d) initialized at %s with sprite: %s" % [player_number, team_id, position, player_type])
 
 func update_input(input_vec: Vector2, boosting: bool) -> void:

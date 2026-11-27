@@ -41,12 +41,21 @@ func _ready() -> void:
 	var sprite_path = "res://assets/sprites/Ball.png"
 	sprite_2d.texture = load(sprite_path)
 	sprite_2d.centered = true
-	sprite_2d.scale = Vector2(0.5, 0.5)  # Scale to fit 10px diameter
+	sprite_2d.scale = Vector2(1.0, 1.0)  # Full scale - ball sprite should be ~10px
 	add_child(sprite_2d)
+	
+	# Set z-index for rendering
+	z_index = 2
 	
 	# Start at center of center room
 	position = Vector2(1200, 1200)
 	
+	# DEBUG OUTPUT
+	print("=== BALL DEBUG ===")
+	print("Ball spawned at: ", position)
+	print("Ball sprite loaded: ", sprite_2d.texture)
+	print("Ball sprite scale: ", sprite_2d.scale)
+	print("Ball z_index: ", z_index)
 	print("Ball initialized at %s (Center room center)" % position)
 
 func update_physics(delta: float) -> void:
