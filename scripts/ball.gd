@@ -78,6 +78,33 @@ func update_physics(delta: float) -> void:
 	
 	# 4. Check wall collisions
 	check_room_walls()
+
+func check_room_walls() -> void:
+	# Get room bounds
+	if room_manager == null:
+		return
+	
+	var bounds = room_manager.get_room_bounds()
+	var room_min = bounds.position
+	var room_max = bounds.position + bounds.size
+	
+	# Ball radius
+	var ball_r = radius
+	
+	# Bounce off walls with elasticity
+	if position.x - ball_r < room_min.x:
+		position.x = room_min.x + ball_r
+		ball_velocity.x = abs(ball_velocity.x) * ELASTICITY
+	if position.x + ball_r > room_max.x:
+		position.x = room_max.x - ball_r
+		ball_velocity.x = -abs(ball_velocity.x) * ELASTICITY
+	
+	if position.y - ball_r < room_min.y:
+		position.y = room_min.y + ball_r
+		ball_velocity.y = abs(ball_velocity.y) * ELASTICITY
+	if position.y + ball_r > room_max.y:
+		position.y = room_max.y - ball_r
+		ball_velocity.y = -abs(ball_velocity.y) * ELASTICITY
 	
 	# 5. Check player collisions (delegated to PlayerManager)
 	# This is handled in PlayerManager.update_player_physics()

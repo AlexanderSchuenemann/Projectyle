@@ -2,21 +2,19 @@ extends Node
 
 # Player array and configuration
 var players: Array = []
-var player_count: int = 5
+var player_count: int = 3  # Only 3 players: 1 player-controlled + 2 AI (later)
 
 # References
 var ball
 var room_manager
 
-# Player spawn positions (5 Players in Center-Room at 1200×1200)
+# Player spawn positions (3 Players in Center-Room at 1200×1200)
 # Center-Room center: (1200, 1200)
 # Raum-Größe: 1200×1200, also +/- 600 von Mitte
 var spawn_positions: Dictionary = {
-	1: Vector2(1200, 900),    # Team 1 (top, 300px above center)
-	2: Vector2(1500, 1200),   # Team 2 (right, 300px right of center)
-	3: Vector2(900, 1200),    # Team 3 (left, 300px left of center)
-	4: Vector2(1200, 1500),   # Player 4 (bottom, 300px below center)
-	5: Vector2(1200, 1200)    # Player 5 (center, middle)
+	1: Vector2(1200, 900),    # Player 1 (PLAYER-CONTROLLED) - top
+	2: Vector2(1500, 1200),   # Player 2 (AI later) - right
+	3: Vector2(900, 1200),    # Player 3 (AI later) - left
 }
 
 func _ready() -> void:
@@ -62,35 +60,36 @@ func spawn_players() -> void:
 		print("✓ Spawned Player %d (Team %d, Type: %s) at %s" % [i, player.team_id, player.player_type, player.position])
 
 func update_input(_delta: float) -> void:
-	# Read input for each player (only use built-in arrow keys + space for now)
-	# Player 1: Arrow Keys Up/Down/Left/Right, Space
-	# Players 2 & 3: Same for now (will add custom controls later)
+	# ONLY Player 0 is player-controlled via keyboard
+	# Players 1 & 2 are AI-controlled (idle for now)
 	
-	for i in range(players.size()):
-		var player = players[i]
-		if not player.is_active:
-			continue
-		
-		# Get input vector from arrow keys
-		var input_x = 0.0
-		if Input.is_action_pressed("ui_left"):
-			input_x -= 1.0
-		if Input.is_action_pressed("ui_right"):
-			input_x += 1.0
-		
-		var input_y = 0.0
-		if Input.is_action_pressed("ui_up"):
-			input_y -= 1.0
-		if Input.is_action_pressed("ui_down"):
-			input_y += 1.0
-		
-		var input_vector = Vector2(input_x, input_y).normalized()
-		
-		# Check for boost
-		var is_boosting = Input.is_action_pressed("ui_accept")
-		
-		# Update player input
-		player.update_input(input_vector, is_boosting)
+	if players.is_empty():
+		return
+	
+	# Player 0: Keyboard input
+	var player_0 = players[0]
+	var input_x = 0.0
+	if Input.is_action_pressed("ui_left"):
+		input_x -= 1.0
+	if Input.is_action_pressed("ui_right"):
+		input_x += 1.0
+	
+	var input_y = 0.0
+	if Input.is_action_pressed("ui_up"):
+		input_y -= 1.0
+	if Input.is_action_pressed("ui_down"):
+		input_y += 1.0
+	
+	var input_vector = Vector2(input_x, input_y).normalized()
+	var is_boosting = Input.is_action_pressed("ui_accept")
+	
+	player_0.update_input(input_vector, is_boosting)
+	
+	# Players 1 & 2: AI input (idle for now - no movement)
+	if players.size() > 1:
+		players[1].update_input(Vector2.ZERO, false)
+	if players.size() > 2:
+		players[2].update_input(Vector2.ZERO, false)
 
 func update_player_physics(delta: float) -> void:
 	for player in players:
