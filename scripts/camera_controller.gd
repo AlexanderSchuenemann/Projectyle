@@ -22,10 +22,10 @@ func update_camera(_delta: float) -> void:
 	var target_pos = ball.position
 	global_position = global_position.lerp(target_pos, lerp_factor)
 	
-	# Clamp to room bounds
-	clamp_to_room()
+	# Clamp to room bounds (DEBUG: disabled temporarily)
+	# clamp_to_room()
 	
-	print("Camera: %s | Ball: %s" % [global_position, ball.position])
+	# print("Camera: %s | Ball: %s" % [global_position, ball.position])
 
 func clamp_to_room() -> void:
 	if room_manager == null:

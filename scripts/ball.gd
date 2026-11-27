@@ -9,10 +9,12 @@ const MAX_SPEED: float = 600.0
 const DAMPING: float = 0.02
 
 # Sprite scaling (adjust based on original sprite size)
-# If 512×512 original: 26 / 512 = 0.0508
-# If 256×256 original: 26 / 256 = 0.1016
-# If 128×128 original: 26 / 128 = 0.203
-const SPRITE_SCALE: float = 0.0508  # Adjust if sprite appears wrong
+# RADIUS = 13 pixels (26px diameter)
+# If original sprite is 128×128: 26 / 128 = 0.203
+# If original sprite is 256×256: 26 / 256 = 0.1016
+# If original sprite is 512×512: 26 / 512 = 0.0508
+# TEST: Use 1.0 to see full sprite
+const SPRITE_SCALE: float = 1.0  # TEMPORARY: Full scale for testing
 
 # Physics properties
 var ball_velocity: Vector2 = Vector2.ZERO

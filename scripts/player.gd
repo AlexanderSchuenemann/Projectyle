@@ -2,7 +2,7 @@ extends CharacterBody2D
 
 # Constants
 const RADIUS: float = 26.5  # Player radius in pixels (53px diameter)
-const SPRITE_SCALE: float = 0.0518
+const SPRITE_SCALE: float = 1.0  # TEMPORARY: Full scale for testing
 
 # Physics properties - SLOW MOVEMENT FOR AIR HOCKEY GAMEPLAY
 const ARROW_SPEED: float = 150.0        # px/sec (smooth, controllable)
