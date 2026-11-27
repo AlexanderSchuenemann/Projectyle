@@ -15,7 +15,7 @@ Das Projekt wird in **5 Phasen** unterteilt, die von grundlegenden Systemen zu v
 - [ ] Raum-Layout erstellen (Kreuz-Anordnung)
 - [ ] Raum-Übergänge definieren (welche Räume verbunden sind)
 - [ ] Raum-Rendering-System (welche Raum wird gezeichnet)
-- [ ] Raum-Größe standardisieren (~800x600 Pixel pro Raum)
+- [ ] Raum-Größe standardisieren (~800x800 Pixel pro Raum)
 
 **Deliverables**:
 - `RoomManager.gd` - Verwaltet alle 5 Räume
