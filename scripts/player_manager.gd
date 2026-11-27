@@ -83,6 +83,9 @@ func update_input(_delta: float) -> void:
 	var input_vector = Vector2(input_x, input_y).normalized()
 	var is_boosting = Input.is_action_pressed("ui_accept")
 	
+	if input_vector.length() > 0:
+		print("Player Input: %s (boost: %s)" % [input_vector, is_boosting])
+	
 	player_0.update_input(input_vector, is_boosting)
 	
 	# Players 1 & 2: AI input (idle for now - no movement)
