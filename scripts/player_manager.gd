@@ -8,13 +8,13 @@ var player_count: int = 5
 var ball
 var room_manager
 
-# Player spawn positions (5 Spieler)
+# Player spawn positions (5 Spieler im Center-Raum, für 800x800)
 var spawn_positions: Dictionary = {
-	1: Vector2(400, 150),   # Team 1 (oben)
-	2: Vector2(550, 300),   # Team 2 (rechts)
-	3: Vector2(250, 300),   # Team 3 (links)
-	4: Vector2(400, 450),   # Zusätzlicher Spieler (unten)
-	5: Vector2(400, 300)    # Zusätzlicher Spieler (Mitte)
+	1: Vector2(1200, 1000),   # Team 1 (oben, Center-Raum-Mitte oben)
+	2: Vector2(1400, 1200),   # Team 2 (rechts, Center-Raum-Mitte rechts)
+	3: Vector2(1000, 1200),   # Team 3 (links, Center-Raum-Mitte links)
+	4: Vector2(1200, 1400),   # Zusätzlicher Spieler (unten)
+	5: Vector2(1200, 1200)    # Zusätzlicher Spieler (Mitte)
 }
 
 func _ready() -> void:

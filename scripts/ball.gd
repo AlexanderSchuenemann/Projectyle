@@ -41,10 +41,10 @@ func _ready() -> void:
 	visual.color = Color.WHITE
 	add_child(visual)
 	
-	# Start at center
-	position = Vector2(400, 300)
+	# Start at center of center room
+	position = Vector2(1200, 1200)
 	
-	print("Ball initialized at %s" % position)
+	print("Ball initialized at %s (Center room center)" % position)
 
 func update_physics(delta: float) -> void:
 	# 1. Apply friction
@@ -115,12 +115,12 @@ func check_goal_collision() -> void:
 			is_in_goal = true
 
 func reset_position() -> void:
-	# Reset ball to center
-	position = Vector2(400, 300)
+	# Reset ball to center of center room (1200, 1200)
+	position = Vector2(1200, 1200)
 	ball_velocity = Vector2.ZERO
 	is_in_goal = false
 	current_room = "center"
-	print("Ball reset to center")
+	print("Ball reset to center room center")
 
 func apply_impulse(impulse: Vector2) -> void:
 	ball_velocity += impulse

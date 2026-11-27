@@ -49,7 +49,7 @@ func clamp_to_room() -> void:
 	
 	var bounds = room_manager.get_room_bounds()
 	var room_center = bounds.get_center()
-	var margin = Vector2(400, 300)  # Half viewport size
+	var margin = Vector2(400, 400)  # Half viewport size (800x800 → 400x400 margin)
 	
 	# Clamp camera position to room bounds
 	global_position.x = clamp(global_position.x, 

@@ -1,7 +1,7 @@
 extends Node2D
 
 # Constants
-const ROOM_SIZE: Vector2 = Vector2(800, 600)
+const ROOM_SIZE: Vector2 = Vector2(800, 800)
 const ROOM_MARGIN: float = 20.0
 
 # Room data
@@ -56,63 +56,62 @@ func _process(delta: float) -> void:
 func load_rooms() -> void:
 	print("Loading rooms...")
 	
-	# Central Room (4 goals)
-	var central = _create_room("center", Vector2(0, 0))
-	central.goals.append(_create_goal("center_top", Vector2(400, 10), Vector2(100, 20), 1))
-	central.goals.append(_create_goal("center_right", Vector2(790, 300), Vector2(20, 100), 2))
-	central.goals.append(_create_goal("center_left", Vector2(10, 300), Vector2(20, 100), 3))
-	central.goals.append(_create_goal("center_bottom", Vector2(400, 590), Vector2(100, 20), 0))
+	# Central Room (4 goals) - Center: (800, 800)
+	var central = _create_room("center", Vector2(800, 800))
+	central.goals.append(_create_goal("center_top", Vector2(1200, 820), Vector2(100, 20), 1))
+	central.goals.append(_create_goal("center_bottom", Vector2(1200, 1780), Vector2(100, 20), 0))
+	central.goals.append(_create_goal("center_left", Vector2(820, 1200), Vector2(20, 100), 3))
+	central.goals.append(_create_goal("center_right", Vector2(1780, 1200), Vector2(20, 100), 2))
 	rooms["center"] = central
-	print("✓ Central room loaded")
+	print("✓ Central room loaded at (800, 800)")
 	
-	# Top Room
-	var top = _create_room("top", Vector2(0, -600))
-	top.goals.append(_create_goal("top_goal", Vector2(400, -590), Vector2(100, 20), 1))
+	# Top Room - Top: (800, 0)
+	var top = _create_room("top", Vector2(800, 0))
+	top.goals.append(_create_goal("top_goal", Vector2(1200, 20), Vector2(100, 20), 1))
 	var top_door = Door.new()
 	top_door.from_room = "top"
 	top_door.to_room = "center"
-	top_door.position = Vector2(400, 10)
+	top_door.position = Vector2(1200, 780)
 	top_door.size = Vector2(100, 20)
 	top.doors.append(top_door)
 	rooms["top"] = top
-	print("✓ Top room loaded")
+	print("✓ Top room loaded at (800, 0)")
 	
-	# Right Room
-	var right = _create_room("right", Vector2(800, 0))
-	right.goals.append(_create_goal("right_goal", Vector2(1590, 300), Vector2(20, 100), 2))
+	# Right Room - Right: (1600, 800)
+	var right = _create_room("right", Vector2(1600, 800))
+	right.goals.append(_create_goal("right_goal", Vector2(2380, 1200), Vector2(20, 100), 2))
 	var right_door = Door.new()
 	right_door.from_room = "right"
 	right_door.to_room = "center"
-	right_door.position = Vector2(810, 300)
+	right_door.position = Vector2(1620, 1200)
 	right_door.size = Vector2(20, 100)
 	right.doors.append(right_door)
 	rooms["right"] = right
-	print("✓ Right room loaded")
+	print("✓ Right room loaded at (1600, 800)")
 	
-	# Left Room
-	var left = _create_room("left", Vector2(-800, 0))
-	left.goals.append(_create_goal("left_goal", Vector2(10, 300), Vector2(20, 100), 3))
+	# Left Room - Left: (0, 800)
+	var left = _create_room("left", Vector2(0, 800))
+	left.goals.append(_create_goal("left_goal", Vector2(20, 1200), Vector2(20, 100), 3))
 	var left_door = Door.new()
 	left_door.from_room = "left"
 	left_door.to_room = "center"
-	left_door.position = Vector2(-10, 300)
+	left_door.position = Vector2(780, 1200)
 	left_door.size = Vector2(20, 100)
 	left.doors.append(left_door)
 	rooms["left"] = left
-	print("✓ Left room loaded")
+	print("✓ Left room loaded at (0, 800)")
 	
-	# Bottom Room (2 goals, no defending team)
-	var bottom = _create_room("bottom", Vector2(0, 600))
-	bottom.goals.append(_create_goal("bottom_left", Vector2(350, 590), Vector2(100, 20), 0))
-	bottom.goals.append(_create_goal("bottom_right", Vector2(450, 590), Vector2(100, 20), 0))
+	# Bottom Room - Bottom: (800, 1600)
+	var bottom = _create_room("bottom", Vector2(800, 1600))
+	bottom.goals.append(_create_goal("bottom_goal", Vector2(1200, 1620), Vector2(100, 20), 0))
 	var bottom_door = Door.new()
 	bottom_door.from_room = "bottom"
 	bottom_door.to_room = "center"
-	bottom_door.position = Vector2(400, 10)
+	bottom_door.position = Vector2(1200, 1620)
 	bottom_door.size = Vector2(100, 20)
 	bottom.doors.append(bottom_door)
 	rooms["bottom"] = bottom
-	print("✓ Bottom room loaded")
+	print("✓ Bottom room loaded at (800, 1600)")
 	
 	print("All rooms loaded successfully!")
 
@@ -202,7 +201,7 @@ func get_goal_zones() -> Array:
 
 func get_room_bounds() -> Rect2i:
 	if active_room == null:
-		return Rect2i(0, 0, 800, 600)
+		return Rect2i(0, 0, 800, 800)
 	return Rect2i(int(active_room.position.x), int(active_room.position.y), 
 		int(ROOM_SIZE.x), int(ROOM_SIZE.y))
 
