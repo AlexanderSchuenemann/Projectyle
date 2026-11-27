@@ -258,13 +258,13 @@ func get_room_bounds() -> Rect2i:
 	return Rect2i(int(active_room.position.x), int(active_room.position.y), 
 		int(ROOM_SIZE.x), int(ROOM_SIZE.y))
 
-func check_door_collision(position: Vector2) -> String:
+func check_door_collision(check_position: Vector2) -> String:
 	if active_room == null:
 		return ""
 	
 	for door in active_room.doors:
 		var door_rect = Rect2(door.position - door.size / 2, door.size)
-		if door_rect.has_point(position):
+		if door_rect.has_point(check_position):
 			emit_signal("door_entered", door.from_room, door.to_room)
 			return door.to_room
 	
