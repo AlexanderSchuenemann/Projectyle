@@ -52,7 +52,7 @@ func _ready() -> void:
 	add_child(sprite_2d)
 	
 	z_index = 2
-	position = Vector2(1200, 1200)
+	position = Vector2(1800, 1800)  # Center of center room (1200+600, 1200+600)
 	visible = true
 	
 	print("✓ Ball initialized: sprite=%s, visible=%s, in_tree=%s, pos=%s" % [

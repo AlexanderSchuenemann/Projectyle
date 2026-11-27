@@ -8,13 +8,12 @@ var player_count: int = 3  # Only 3 players: 1 player-controlled + 2 AI (later)
 var ball
 var room_manager
 
-# Player spawn positions (3 Players in Center-Room at 1200×1200)
-# Center-Room center: (1200, 1200)
-# Raum-Größe: 1200×1200, also +/- 600 von Mitte
+# Player spawn positions (3 Players in Center-Room at 1800×1800 center)
+# Center-Room: Position (1200, 1200), Size (1200, 1200), Center: (1800, 1800)
 var spawn_positions: Dictionary = {
-	1: Vector2(1200, 900),    # Player 1 (PLAYER-CONTROLLED) - top
-	2: Vector2(1500, 1200),   # Player 2 (AI later) - right
-	3: Vector2(900, 1200),    # Player 3 (AI later) - left
+	1: Vector2(1800, 1300),   # Player 1 (PLAYER-CONTROLLED) - top (above ball)
+	2: Vector2(2300, 1800),   # Player 2 (AI later) - right (right of ball)
+	3: Vector2(1300, 1800),   # Player 3 (AI later) - left (left of ball)
 }
 
 # Input state

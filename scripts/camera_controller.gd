@@ -6,7 +6,7 @@ var room_manager
 var lerp_factor: float = 0.1
 
 func _ready() -> void:
-	global_position = Vector2(1200, 1200)
+	global_position = Vector2(1800, 1800)  # Center of center room
 	zoom = Vector2(1.0, 1.0)
 	enabled = true
 	
