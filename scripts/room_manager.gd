@@ -1,0 +1,219 @@
+extends Node2D
+
+# Constants
+const ROOM_SIZE: Vector2 = Vector2(800, 600)
+const ROOM_MARGIN: float = 20.0
+
+# Room data
+var rooms: Dictionary = {}
+var current_room: String = "center"
+var active_room
+
+# Room class definition
+class Room:
+	var name: String
+	var position: Vector2
+	var size: Vector2 = Vector2(800, 600)
+	var goals: Array = []
+	var walls: Array = []
+	var doors: Array = []
+	var floor: ColorRect
+	var area_2d: Node2D
+
+class Goal:
+	var zone_id: String
+	var position: Vector2
+	var size: Vector2
+	var team_defending: int
+	var area: Area2D
+
+class Wall:
+	var position: Vector2
+	var size: Vector2
+	var normal: Vector2  # Normal vector for reflection
+
+class Door:
+	var from_room: String
+	var to_room: String
+	var position: Vector2
+	var size: Vector2
+
+# Signals
+signal room_changed(room_name: String)
+signal door_entered(from_room: String, to_room: String)
+signal door_exited(room_name: String)
+
+func _ready() -> void:
+	print("RoomManager: Initializing...")
+	load_rooms()
+	switch_room("center")
+	print("RoomManager: Ready! Loaded %d rooms" % rooms.size())
+
+func _process(delta: float) -> void:
+	# Check for room transitions (handled by ball/player managers)
+	pass
+
+func load_rooms() -> void:
+	print("Loading rooms...")
+	
+	# Central Room (4 goals)
+	var central = _create_room("center", Vector2(0, 0))
+	central.goals.append(_create_goal("center_top", Vector2(400, 10), Vector2(100, 20), 1))
+	central.goals.append(_create_goal("center_right", Vector2(790, 300), Vector2(20, 100), 2))
+	central.goals.append(_create_goal("center_left", Vector2(10, 300), Vector2(20, 100), 3))
+	central.goals.append(_create_goal("center_bottom", Vector2(400, 590), Vector2(100, 20), 0))
+	rooms["center"] = central
+	print("✓ Central room loaded")
+	
+	# Top Room
+	var top = _create_room("top", Vector2(0, -600))
+	top.goals.append(_create_goal("top_goal", Vector2(400, -590), Vector2(100, 20), 1))
+	var top_door = Door.new()
+	top_door.from_room = "top"
+	top_door.to_room = "center"
+	top_door.position = Vector2(400, 10)
+	top_door.size = Vector2(100, 20)
+	top.doors.append(top_door)
+	rooms["top"] = top
+	print("✓ Top room loaded")
+	
+	# Right Room
+	var right = _create_room("right", Vector2(800, 0))
+	right.goals.append(_create_goal("right_goal", Vector2(1590, 300), Vector2(20, 100), 2))
+	var right_door = Door.new()
+	right_door.from_room = "right"
+	right_door.to_room = "center"
+	right_door.position = Vector2(810, 300)
+	right_door.size = Vector2(20, 100)
+	right.doors.append(right_door)
+	rooms["right"] = right
+	print("✓ Right room loaded")
+	
+	# Left Room
+	var left = _create_room("left", Vector2(-800, 0))
+	left.goals.append(_create_goal("left_goal", Vector2(10, 300), Vector2(20, 100), 3))
+	var left_door = Door.new()
+	left_door.from_room = "left"
+	left_door.to_room = "center"
+	left_door.position = Vector2(-10, 300)
+	left_door.size = Vector2(20, 100)
+	left.doors.append(left_door)
+	rooms["left"] = left
+	print("✓ Left room loaded")
+	
+	# Bottom Room (2 goals, no defending team)
+	var bottom = _create_room("bottom", Vector2(0, 600))
+	bottom.goals.append(_create_goal("bottom_left", Vector2(350, 590), Vector2(100, 20), 0))
+	bottom.goals.append(_create_goal("bottom_right", Vector2(450, 590), Vector2(100, 20), 0))
+	var bottom_door = Door.new()
+	bottom_door.from_room = "bottom"
+	bottom_door.to_room = "center"
+	bottom_door.position = Vector2(400, 10)
+	bottom_door.size = Vector2(100, 20)
+	bottom.doors.append(bottom_door)
+	rooms["bottom"] = bottom
+	print("✓ Bottom room loaded")
+	
+	print("All rooms loaded successfully!")
+
+func _create_room(room_name: String, world_position: Vector2):
+	var room = Room.new()
+	room.name = room_name
+	room.position = world_position
+	room.size = ROOM_SIZE
+	
+	# Create visual floor
+	var floor = ColorRect.new()
+	floor.position = world_position
+	floor.size = ROOM_SIZE
+	floor.color = Color.DARK_GRAY
+	add_child(floor)
+	room.floor = floor
+	
+	# Create walls (4 sides)
+	var walls_data = [
+		{"pos": Vector2(world_position.x + ROOM_SIZE.x / 2, world_position.y + ROOM_MARGIN), "size": Vector2(ROOM_SIZE.x, ROOM_MARGIN), "normal": Vector2(0, 1)},  # Top
+		{"pos": Vector2(world_position.x + ROOM_SIZE.x / 2, world_position.y + ROOM_SIZE.y - ROOM_MARGIN), "size": Vector2(ROOM_SIZE.x, ROOM_MARGIN), "normal": Vector2(0, -1)},  # Bottom
+		{"pos": Vector2(world_position.x + ROOM_MARGIN, world_position.y + ROOM_SIZE.y / 2), "size": Vector2(ROOM_MARGIN, ROOM_SIZE.y), "normal": Vector2(1, 0)},  # Left
+		{"pos": Vector2(world_position.x + ROOM_SIZE.x - ROOM_MARGIN, world_position.y + ROOM_SIZE.y / 2), "size": Vector2(ROOM_MARGIN, ROOM_SIZE.y), "normal": Vector2(-1, 0)}  # Right
+	]
+	
+	for wall_data in walls_data:
+		var wall = Wall.new()
+		wall.position = wall_data["pos"]
+		wall.size = wall_data["size"]
+		wall.normal = wall_data["normal"]
+		room.walls.append(wall)
+		
+		# Add visual wall
+		var wall_rect = ColorRect.new()
+		wall_rect.position = wall_data["pos"] - wall_data["size"] / 2
+		wall_rect.size = wall_data["size"]
+		wall_rect.color = Color.BLACK
+		add_child(wall_rect)
+	
+	return room
+
+func _create_goal(zone_id: String, position: Vector2, size: Vector2, team: int):
+	var goal = Goal.new()
+	goal.zone_id = zone_id
+	goal.position = position
+	goal.size = size
+	goal.team_defending = team
+	
+	# Create Area2D for goal detection
+	var area = Area2D.new()
+	area.position = position
+	area.name = "Goal_" + zone_id
+	
+	var shape = CollisionShape2D.new()
+	var box = RectangleShape2D.new()
+	box.size = size
+	shape.shape = box
+	area.add_child(shape)
+	
+	add_child(area)
+	goal.area = area
+	
+	return goal
+
+func switch_room(room_name: String) -> void:
+	if room_name not in rooms:
+		push_error("Room not found: ", room_name)
+		return
+	
+	current_room = room_name
+	active_room = rooms[room_name]
+	emit_signal("room_changed", room_name)
+	print("Switched to room: ", room_name)
+
+func get_active_room():
+	return active_room
+
+func get_wall_collisions() -> Array:
+	if active_room == null:
+		return []
+	return active_room.walls
+
+func get_goal_zones() -> Array:
+	if active_room == null:
+		return []
+	return active_room.goals
+
+func get_room_bounds() -> Rect2i:
+	if active_room == null:
+		return Rect2i(0, 0, 800, 600)
+	return Rect2i(int(active_room.position.x), int(active_room.position.y), 
+		int(ROOM_SIZE.x), int(ROOM_SIZE.y))
+
+func check_door_collision(position: Vector2) -> String:
+	if active_room == null:
+		return ""
+	
+	for door in active_room.doors:
+		var door_rect = Rect2(door.position - door.size / 2, door.size)
+		if door_rect.has_point(position):
+			emit_signal("door_entered", door.from_room, door.to_room)
+			return door.to_room
+	
+	return ""

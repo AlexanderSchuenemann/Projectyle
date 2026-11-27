@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" path="res://scripts/game_manager.gd" id="1_2b8pq"]
 
-[node name="Main" type="Node2D"]
+[node name="Main" type="Node"]
 script = ExtResource("1_2b8pq")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
@@ -14,6 +14,7 @@ anchor_bottom = 1.0
 [node name="Label" type="Label" parent="CanvasLayer/UI"]
 anchor_right = 0.5
 anchor_bottom = 0.1
-text = "Projectyle - Loading..."
+text = "Projectyle - Running..."
 horizontal_alignment = 1
 vertical_alignment = 1
+

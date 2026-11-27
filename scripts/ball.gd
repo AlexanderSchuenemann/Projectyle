@@ -1,0 +1,128 @@
+extends CharacterBody2D
+
+# Constants
+const RADIUS: float = 5.0
+const FRICTION: float = 0.98
+const ELASTICITY: float = 0.85
+const MAX_SPEED: float = 600.0
+const DAMPING: float = 0.02
+
+# Physics properties
+var ball_velocity: Vector2 = Vector2.ZERO
+var radius: float = RADIUS
+
+# State
+var is_in_goal: bool = false
+var current_room: String = "center"
+
+# References
+var room_manager
+var player_manager
+
+# Collision shape
+var collision_shape: CollisionShape2D
+
+# Signals
+signal goal_scored(goal_zone: String, team_id: int)
+signal room_changed(room_name: String)
+
+func _ready() -> void:
+	# Create collision shape
+	collision_shape = CollisionShape2D.new()
+	var circle_shape = CircleShape2D.new()
+	circle_shape.radius = RADIUS
+	collision_shape.shape = circle_shape
+	add_child(collision_shape)
+	
+	# Create visual circle (using ColorRect as placeholder)
+	var visual = ColorRect.new()
+	visual.size = Vector2(RADIUS * 2, RADIUS * 2)
+	visual.position = -Vector2(RADIUS, RADIUS)
+	visual.color = Color.WHITE
+	add_child(visual)
+	
+	# Start at center
+	position = Vector2(400, 300)
+	
+	print("Ball initialized at %s" % position)
+
+func update_physics(delta: float) -> void:
+	# 1. Apply friction
+	ball_velocity *= FRICTION
+	
+	# 2. Clamp speed to maximum
+	if ball_velocity.length() > MAX_SPEED:
+		ball_velocity = ball_velocity.normalized() * MAX_SPEED
+	
+	# 3. Update position
+	position += ball_velocity * delta
+	
+	# 4. Check wall collisions
+	check_room_walls()
+	
+	# 5. Check player collisions (delegated to PlayerManager)
+	# This is handled in PlayerManager.update_player_physics()
+	
+	# 6. Check goal collisions
+	check_goal_collision()
+
+func check_room_walls() -> void:
+	if room_manager == null:
+		return
+	
+	var walls = room_manager.get_wall_collisions()
+	
+	for wall in walls:
+		# Simple AABB collision for walls
+		var ball_min = position - Vector2(radius, radius)
+		var ball_max = position + Vector2(radius, radius)
+		var wall_min = wall.position - wall.size / 2
+		var wall_max = wall.position + wall.size / 2
+		
+		# Check if ball overlaps with wall
+		if ball_max.x >= wall_min.x and ball_min.x <= wall_max.x and \
+		   ball_max.y >= wall_min.y and ball_min.y <= wall_max.y:
+			
+			# Reflect velocity based on wall normal
+			ball_velocity = ball_velocity.reflect(wall.normal)
+			ball_velocity *= ELASTICITY
+			
+			# Push ball out of wall
+			if wall.normal.x != 0:  # Vertical wall
+				if position.x < wall.position.x:
+					position.x = wall_min.x - radius
+				else:
+					position.x = wall_max.x + radius
+			elif wall.normal.y != 0:  # Horizontal wall
+				if position.y < wall.position.y:
+					position.y = wall_min.y - radius
+				else:
+					position.y = wall_max.y + radius
+
+func check_goal_collision() -> void:
+	if room_manager == null:
+		return
+	
+	var goals = room_manager.get_goal_zones()
+	
+	for goal in goals:
+		# Check if ball is within goal zone
+		var goal_rect = Rect2(goal.position - goal.size / 2, goal.size)
+		if goal_rect.has_point(position):
+			# Goal scored!
+			emit_signal("goal_scored", goal.zone_id, goal.team_defending)
+			print("GOAL SCORED! Zone: %s, Team: %d" % [goal.zone_id, goal.team_defending])
+			is_in_goal = true
+
+func reset_position() -> void:
+	# Reset ball to center
+	position = Vector2(400, 300)
+	ball_velocity = Vector2.ZERO
+	is_in_goal = false
+	current_room = "center"
+	print("Ball reset to center")
+
+func apply_impulse(impulse: Vector2) -> void:
+	ball_velocity += impulse
+	if ball_velocity.length() > MAX_SPEED:
+		ball_velocity = ball_velocity.normalized() * MAX_SPEED
