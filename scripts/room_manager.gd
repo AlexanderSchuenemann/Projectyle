@@ -206,16 +206,16 @@ func _add_door_visual(door_position: Vector2, direction: String) -> void:
 	
 	print("Door added at: %s (%s)" % [door_position, direction])
 
-func _create_goal(zone_id: String, position: Vector2, size: Vector2, team: int):
+func _create_goal(zone_id: String, goal_position: Vector2, size: Vector2, team: int):
 	var goal = Goal.new()
 	goal.zone_id = zone_id
-	goal.position = position
+	goal.position = goal_position
 	goal.size = size
 	goal.team_defending = team
 	
 	# Create Area2D for goal detection
 	var area = Area2D.new()
-	area.position = position
+	area.position = goal_position
 	area.name = "Goal_" + zone_id
 	
 	var shape = CollisionShape2D.new()

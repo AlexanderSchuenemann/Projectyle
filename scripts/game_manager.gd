@@ -18,7 +18,7 @@ func _ready() -> void:
 	print("=== PROJECTYLE GAME MANAGER ===")
 	print("Screen Size: ", get_viewport().get_visible_rect().size)
 	
-	_initialize_systems()
+	await _initialize_systems()
 	_connect_signals()
 	
 	print("GameManager Ready!")
