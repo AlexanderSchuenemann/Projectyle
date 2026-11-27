@@ -22,11 +22,15 @@ var room_manager
 # Team and player info
 var team_id: int = 1
 var player_number: int = 1
+var player_type: String = "arrow"  # Sprite-Typ: arrow, car, starship, bicycle
 var is_active: bool = true
 var current_room: String = "center"
 
 # Collision shape
 var collision_shape: CollisionShape2D
+
+# Sprite
+var sprite_2d: Sprite2D
 
 func _ready() -> void:
 	# Create collision shape
@@ -36,18 +40,27 @@ func _ready() -> void:
 	collision_shape.shape = circle_shape
 	add_child(collision_shape)
 	
-	# Create visual circle (using ColorRect as a placeholder)
-	var visual = ColorRect.new()
-	visual.size = Vector2(RADIUS * 2, RADIUS * 2)
-	visual.position = -Vector2(RADIUS, RADIUS)
-	visual.color = Color.BLUE
-	add_child(visual)
+	# Create sprite
+	sprite_2d = Sprite2D.new()
+	# Map player_type to actual sprite filenames (capitalized)
+	var sprite_map = {
+		"arrow": "Arrow",
+		"car": "Car",
+		"starship": "Starship",
+		"bicycle": "Bycicle"  # Note: file has typo "Bycicle" not "Bicycle"
+	}
+	var sprite_filename = sprite_map.get(player_type, "Arrow")
+	var sprite_path = "res://assets/sprites/%s.png" % sprite_filename
+	sprite_2d.texture = load(sprite_path)
+	sprite_2d.centered = true
+	sprite_2d.scale = Vector2(0.5, 0.5)  # Scale to fit 20px diameter
+	add_child(sprite_2d)
 	
 	# Set default attributes if not set
 	if attributes == null:
 		attributes = preload("res://scripts/player_attributes.gd").new()
 	
-	print("Player %d (Team %d) initialized at %s" % [player_number, team_id, position])
+	print("Player %d (Team %d) initialized at %s with sprite: %s" % [player_number, team_id, position, player_type])
 
 func update_input(input_vec: Vector2, boosting: bool) -> void:
 	input_vector = input_vec.normalized()

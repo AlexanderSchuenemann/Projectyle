@@ -22,6 +22,9 @@ var player_manager
 # Collision shape
 var collision_shape: CollisionShape2D
 
+# Sprite
+var sprite_2d: Sprite2D
+
 # Signals
 signal goal_scored(goal_zone: String, team_id: int)
 
@@ -33,12 +36,13 @@ func _ready() -> void:
 	collision_shape.shape = circle_shape
 	add_child(collision_shape)
 	
-	# Create visual circle (using ColorRect as placeholder)
-	var visual = ColorRect.new()
-	visual.size = Vector2(RADIUS * 2, RADIUS * 2)
-	visual.position = -Vector2(RADIUS, RADIUS)
-	visual.color = Color.WHITE
-	add_child(visual)
+	# Create sprite
+	sprite_2d = Sprite2D.new()
+	var sprite_path = "res://assets/sprites/Ball.png"
+	sprite_2d.texture = load(sprite_path)
+	sprite_2d.centered = true
+	sprite_2d.scale = Vector2(0.5, 0.5)  # Scale to fit 10px diameter
+	add_child(sprite_2d)
 	
 	# Start at center of center room
 	position = Vector2(1200, 1200)

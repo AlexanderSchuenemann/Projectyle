@@ -120,13 +120,23 @@ func _create_room(room_name: String, room_position: Vector2):
 	room.position = room_position
 	room.size = ROOM_SIZE
 	
-	# Create visual floor
+	# Create visual floor with Grass sprite
 	var floor_area = ColorRect.new()
 	floor_area.position = room_position
 	floor_area.size = ROOM_SIZE
 	floor_area.color = Color.DARK_GRAY
+	floor_area.z_index = -10  # Background layer
 	add_child(floor_area)
 	room.floor_area = floor_area
+	
+	# Add Grass texture sprite
+	var grass_sprite = Sprite2D.new()
+	grass_sprite.texture = load("res://assets/gamefield/Backgroud Grass.png")
+	grass_sprite.centered = true
+	grass_sprite.position = room_position + ROOM_SIZE / 2
+	grass_sprite.scale = Vector2(1, 1)
+	grass_sprite.z_index = -9
+	add_child(grass_sprite)
 	
 	# Create walls (4 sides)
 	var walls_data = [
@@ -148,7 +158,18 @@ func _create_room(room_name: String, room_position: Vector2):
 		wall_rect.position = wall_data["pos"] - wall_data["size"] / 2
 		wall_rect.size = wall_data["size"]
 		wall_rect.color = Color.BLACK
+		wall_rect.z_index = -5
 		add_child(wall_rect)
+	
+	# Add Walls sprite overlay for center room
+	if room_name == "center":
+		var walls_sprite = Sprite2D.new()
+		walls_sprite.texture = load("res://assets/gamefield/Walls.png")
+		walls_sprite.centered = true
+		walls_sprite.position = room_position + ROOM_SIZE / 2
+		walls_sprite.scale = Vector2(1, 1)
+		walls_sprite.z_index = 5  # Over players and ball
+		add_child(walls_sprite)
 	
 	return room
 

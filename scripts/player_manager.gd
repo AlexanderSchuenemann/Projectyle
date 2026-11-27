@@ -36,6 +36,10 @@ func spawn_players() -> void:
 		player.player_number = i
 		player.team_id = ((i - 1) % 3) + 1  # Teams 1-3
 		
+		# Set player sprite type based on team and player number
+		var sprite_types = ["arrow", "car", "starship", "bicycle"]
+		player.player_type = sprite_types[i % sprite_types.size()]
+		
 		# Set position from spawn positions
 		if i in spawn_positions:
 			player.position = spawn_positions[i]
@@ -53,7 +57,7 @@ func spawn_players() -> void:
 		add_child(player)
 		players.append(player)
 		
-		print("✓ Spawned Player %d (Team %d) at %s" % [i, player.team_id, player.position])
+		print("✓ Spawned Player %d (Team %d, Type: %s) at %s" % [i, player.team_id, player.player_type, player.position])
 
 func update_input(_delta: float) -> void:
 	# Read input for each player (only use built-in arrow keys + space for now)
