@@ -1,4 +1,4 @@
-.godot/
+﻿.godot/
 *.import
 export.cfg
 export_presets.cfg
@@ -14,3 +14,8 @@ export_presets.cfg
 .idea/
 *.iml
 node_modules/
+
+# BMAD specific
+.agents/
+_bmad/
+_bmad-output/

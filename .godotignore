@@ -1,6 +1,21 @@
-# Godot Import Configuration
-# This file ensures consistent asset handling across the project
+﻿.godot/
+*.import
+export.cfg
+export_presets.cfg
+*.exe
+*.dll
+*.so
+*.dylib
+.DS_Store
+*.swp
+*.swo
+*~
+.vscode/
+.idea/
+*.iml
+node_modules/
 
-[remap]
-
-[importer_defaults]
+# BMAD specific
+.agents/
+_bmad/
+_bmad-output/

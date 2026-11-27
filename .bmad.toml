@@ -1,0 +1,38 @@
+[core]
+project_name = "Projectyle"
+description = "AI-Driven Godot Game Development - BMAD Framework"
+version = "0.1.0"
+
+[skills]
+# Core tools required for BMAD
+core_tools = true
+method_module = true
+
+# Development and architecture tools
+architect = true
+dev_agent = true
+code_review = true
+build_auto = true
+
+# Project management and collaboration
+pm_agent = true
+po_agent = true
+ux_designer = true
+
+# Quality assurance and testing
+qa_e2e_tests = true
+retrospective = true
+
+# Customization tools
+customize = true
+toolsmith = true
+
+[python]
+version = "3.10+"
+uv_enabled = true
+
+[output]
+output_dir = "_bmad-output"
+
+[git]
+track_artifacts = true
