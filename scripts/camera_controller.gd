@@ -12,7 +12,7 @@ func _ready() -> void:
 	
 	if ball != null:
 		global_position = ball.global_position
-		print("Camera initialized at ball: ", global_position)
+		print("Camera initialized at ball: ", ball.global_position)
 
 func update_camera(_delta: float) -> void:
 	if ball == null:
@@ -22,12 +22,8 @@ func update_camera(_delta: float) -> void:
 	var target_pos = ball.position
 	global_position = global_position.lerp(target_pos, lerp_factor)
 	
-	# Clamp to room bounds
-	clamp_to_room()
-	
-	# Debug output every 60 frames
-	if Engine.get_physics_frames() % 60 == 0:
-		print("Camera: %s | Ball: %s" % [global_position, ball.position])
+	# Optional: Clamp to room bounds (only if room is bigger than viewport)
+	# clamp_to_room()
 
 func clamp_to_room() -> void:
 	if room_manager == null:
@@ -38,11 +34,15 @@ func clamp_to_room() -> void:
 	var room_max = bounds.position + bounds.size
 	var viewport_half = get_viewport_rect().size / 2
 	
-	# Clamp camera position to room bounds
-	global_position.x = clamp(global_position.x, 
-		room_min.x + viewport_half.x, 
-		room_max.x - viewport_half.x)
-	global_position.y = clamp(global_position.y, 
-		room_min.y + viewport_half.y, 
-		room_max.y - viewport_half.y)
+	# Only clamp if room is significantly bigger than viewport
+	if bounds.size.x > get_viewport_rect().size.x:
+		global_position.x = clamp(global_position.x, 
+			room_min.x + viewport_half.x, 
+			room_max.x - viewport_half.x)
+	
+	if bounds.size.y > get_viewport_rect().size.y:
+		global_position.y = clamp(global_position.y, 
+			room_min.y + viewport_half.y, 
+			room_max.y - viewport_half.y)
+
 
