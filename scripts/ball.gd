@@ -112,40 +112,6 @@ func check_room_walls() -> void:
 	# 6. Check goal collisions
 	check_goal_collision()
 
-func check_room_walls() -> void:
-	if room_manager == null:
-		return
-	
-	var walls = room_manager.get_wall_collisions()
-	
-	for wall in walls:
-		# Simple AABB collision for walls
-		var ball_min = position - Vector2(radius, radius)
-		var ball_max = position + Vector2(radius, radius)
-		var wall_min = wall.position - wall.size / 2
-		var wall_max = wall.position + wall.size / 2
-		
-		# Check if ball overlaps with wall
-		if ball_max.x >= wall_min.x and ball_min.x <= wall_max.x and \
-		   ball_max.y >= wall_min.y and ball_min.y <= wall_max.y:
-			
-			# Reflect velocity based on wall normal (only if velocity exists)
-			if ball_velocity.length_squared() > 0:
-				ball_velocity = ball_velocity.reflect(wall.normal)
-				ball_velocity *= ELASTICITY
-			
-			# Push ball out of wall
-			if wall.normal.x != 0:  # Vertical wall
-				if position.x < wall.position.x:
-					position.x = wall_min.x - radius
-				else:
-					position.x = wall_max.x + radius
-			elif wall.normal.y != 0:  # Horizontal wall
-				if position.y < wall.position.y:
-					position.y = wall_min.y - radius
-				else:
-					position.y = wall_max.y + radius
-
 func check_goal_collision() -> void:
 	if room_manager == null:
 		return
