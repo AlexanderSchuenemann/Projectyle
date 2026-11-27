@@ -1,8 +1,8 @@
 # BMAD Agents - Developer Guide for Projectyle
 
-## 🤖 Available Agents for Game Development
+## 🤖 Available Agents for Projectyle Game Development
 
-This guide shows how to use BMAD agents for different aspects of Projectyle development.
+This guide shows how to use BMAD agents for different aspects of Projectyle development (3-Player Air Hockey).
 
 ---
 
@@ -12,23 +12,24 @@ This guide shows how to use BMAD agents for different aspects of Projectyle deve
 
 ### Questions to Ask
 ```
-"Design the ball physics system for Projectyle"
-"Create architecture diagram for paddle-ball interaction"
-"How should we structure the level manager?"
-"Design a component-based approach for game objects"
+"Design the room management system for 5 interconnected rooms"
+"Create architecture for 3-player physics interaction"
+"How should we structure ball transitions between rooms?"
+"Design the goal detection system for each room's targets"
 ```
 
 ### Output Examples
-- Architecture diagrams
-- System design documents
-- Component specifications
-- Interaction flow diagrams
+- Architecture diagrams for multi-room layouts
+- System design for 3-player synchronization
+- Component specifications for room connections
+- Interaction flow diagrams for player-ball-goal mechanics
 
 ### For Projectyle
-1. Ball physics system design
-2. Collision detection architecture
-3. Level progression system
-4. Score and state management
+1. Room management system design
+2. 3-Player simultaneous control architecture
+3. Ball physics engine with multi-room transitions
+4. Goal detection and scoring across 5 rooms
+5. Camera soft-follow system design
 
 ---
 
@@ -38,23 +39,27 @@ This guide shows how to use BMAD agents for different aspects of Projectyle deve
 
 ### Questions to Ask
 ```
-"Implement the ball physics script for Godot"
-"Create a paddle movement controller"
-"Fix the collision detection bug"
-"Optimize the game loop performance"
+"Implement the RoomManager.gd for 5-room cross layout"
+"Create Player.gd with arrow-key movement and ball-facing rotation"
+"Implement ball physics with room-to-room transitions"
+"Create the goal detection system for multi-room scoring"
 ```
 
 ### For Projectyle
-1. Ball movement and physics
-2. Paddle controls (Arrow Keys)
-3. Block destruction logic
-4. Score tracking
-5. Game state management
+1. Room management and scene loading
+2. Player movement (arrow keys) + auto-rotation to ball
+3. Ball physics engine (friction, elasticity, velocity)
+4. Room transition logic (ball crosses boundaries)
+5. Goal detection and scoring for 3 teams
+6. Camera soft-follow implementation
+7. Game state machine (Menu→Play→GameOver)
+8. HUD and UI systems
 
 ### Tips
-- Provide context from your scenes
+- Provide room layout diagrams
 - Ask for specific GDScript implementations
-- Request performance optimizations
+- Request performance optimizations for 60 FPS
+- Ask for 3-player input handling examples
 
 ---
 
@@ -69,17 +74,19 @@ npx bmad code-review
 
 ### Questions to Ask
 ```
-"Review my game_manager.gd script for bugs"
-"Check for performance issues in ball.gd"
-"Audit security and best practices"
-"Suggest refactoring opportunities"
+"Review my room_manager.gd for proper resource cleanup"
+"Check for physics calculation errors in ball.gd"
+"Verify 3-player input handling doesn't have race conditions"
+"Audit goal detection logic for edge cases"
 ```
 
 ### For Projectyle
-- Review physics calculations
-- Check collision detection logic
-- Verify memory management
-- Optimize rendering
+- Review room transition logic
+- Check collision detection accuracy
+- Verify 3-player synchronization
+- Performance profiling (60 FPS target)
+- Memory management (room loading/unloading)
+- Input handling thread safety
 
 ---
 
@@ -89,15 +96,16 @@ npx bmad code-review
 
 ### Commands
 ```bash
-npx bmad build          # Trigger build
-npx bmad build-auto     # Continuous build
+npx bmad build          # Trigger Godot build
+npx bmad build-auto     # Continuous build on changes
 ```
 
 ### For Projectyle
-- Build Godot project
-- Export to multiple platforms
-- Automate testing on build
-- Package for distribution
+- Build Godot 4.7.2 project
+- Export to Windows/Linux/Mac
+- Run automated tests
+- Performance benchmarking
+- Asset optimization
 
 ---
 
@@ -107,18 +115,21 @@ npx bmad build-auto     # Continuous build
 
 ### Questions to Ask
 ```
-"Generate E2E tests for ball physics"
-"Create test cases for paddle collision"
-"Test level progression system"
-"Verify scoring system correctness"
+"Generate tests for room transitions"
+"Create test cases for 3-player collision detection"
+"Test scoring system with all goal combinations"
+"Verify camera soft-follow accuracy"
 ```
 
 ### For Projectyle
-1. Ball movement tests
-2. Collision detection tests
-3. Paddle response tests
-4. Score update tests
-5. Game state transitions
+1. Room transition tests (ball crossing boundaries)
+2. Player movement and rotation tests
+3. Ball physics simulation tests
+4. Goal detection and scoring tests
+5. Camera follow tests
+6. 3-player input handling tests
+7. Game state transition tests
+8. Win condition tests
 
 ---
 
@@ -128,16 +139,17 @@ npx bmad build-auto     # Continuous build
 
 ### Questions to Ask
 ```
-"Create a development plan for Projectyle MVP"
-"Break down ball physics into tasks"
-"Estimate timeline for core gameplay"
-"Schedule sprint planning"
+"Create sprint breakdown for Projectyle Phase 1"
+"Estimate timeline for 5-room system implementation"
+"Schedule dependencies for physics vs room management"
+"Plan parallel development for 3-player systems"
 ```
 
 ### For Projectyle
-- Sprint planning
-- Task breakdown
+- Sprint planning for Phase 1-5
+- Task dependencies (rooms→players→physics→camera)
 - Milestone definition
+- Risk assessment
 - Resource allocation
 
 ---
@@ -148,17 +160,18 @@ npx bmad build-auto     # Continuous build
 
 ### Questions to Ask
 ```
-"Define user stories for ball physics"
-"Create acceptance criteria for paddle controls"
-"List MVP features for Projectyle"
-"Prioritize features by importance"
+"Define user stories for 3-player gameplay"
+"Create acceptance criteria for room transitions"
+"List MVP features for Projectyle MVP"
+"Prioritize features: core vs nice-to-have"
 ```
 
 ### For Projectyle
-- MVP definition
+- MVP definition (Phase 1-2 features)
 - Feature prioritization
-- Acceptance criteria
-- User story creation
+- Acceptance criteria for each system
+- User story creation for each game mechanic
+- Difficulty/balance requirements
 
 ---
 
@@ -168,18 +181,20 @@ npx bmad build-auto     # Continuous build
 
 ### Questions to Ask
 ```
-"Design the game menu UI"
-"Create HUD layout for score display"
-"Design pause screen"
-"Define color scheme and visual style"
+"Design the main menu for Projectyle"
+"Create HUD layout for 3-player scores"
+"Design pause screen and game over screen"
+"Define color scheme and visual style for arcade game"
 ```
 
 ### For Projectyle
 - Main menu design
-- HUD/UI layout
+- HUD/UI layout (3-player score display)
 - Game over screen
 - Pause menu
-- Visual feedback design
+- Visual feedback for scoring
+- Room transition visual effects
+- Color schemes for 3 teams
 
 ---
 
@@ -190,68 +205,109 @@ npx bmad build-auto     # Continuous build
 ### Questions to Ask
 ```
 "Suggest power-up ideas for Projectyle"
-"Brainstorm level design concepts"
-"Creative game mechanic variations"
-"Enemy/obstacle ideas"
+"Brainstorm special room mechanics"
+"Creative game modes for 3 players"
+"Visual style options for retro arcade game"
 ```
 
 ### For Projectyle
-- Gameplay mechanics
-- Level design ideas
-- Visual style options
-- Feature enhancements
+- Gameplay mechanics variations
+- Room design ideas
+- Power-up systems
+- Game modes (cooperative vs competitive)
+- Visual style options (retro vs modern)
+- Sound/music direction
 
 ---
 
 ## 🔄 Typical Development Workflow
 
-### Day 1: Architecture Planning
-1. **Architect Agent**: Design ball physics system
+### Phase 1: Foundation (Week 1)
+
+#### Day 1: Architecture Planning
+1. **Architect Agent**: Design room and player systems
    ```
-   "Design ball physics with gravity, friction, and collisions"
+   "Design a 5-room cross-shaped arena with centralized ball physics"
+   "Create architecture for 3-player simultaneous control"
    ```
 
 2. **PM Agent**: Create development plan
    ```
-   "Create sprint plan for physics implementation"
+   "Create sprint plan for Projectyle Phase 1 (rooms, players, ball, camera)"
    ```
 
 3. **UX Designer Agent**: Design UI
    ```
-   "Design game UI mockup"
+   "Design game UI for 3-player HUD and menus"
    ```
 
-### Day 2-3: Implementation
-1. **Dev Agent**: Implement physics
+#### Day 2-3: Implementation
+1. **Dev Agent**: Implement room system
    ```
-   "Implement ball.gd script with physics"
-   ```
-
-2. **Dev Agent**: Implement paddle
-   ```
-   "Create paddle.gd with keyboard controls"
+   "Implement RoomManager.gd with 5-room cross layout and transitions"
    ```
 
-3. **Code Review Agent**: Review code
+2. **Dev Agent**: Implement players
    ```
-   "Review ball.gd for bugs and optimization"
+   "Create Player.gd with arrow-key movement, ball-facing rotation, and boost"
    ```
 
-### Day 4: Testing
+3. **Dev Agent**: Implement ball physics
+   ```
+   "Implement Ball.gd with Godot Physics2D, friction, elasticity, room transitions"
+   ```
+
+4. **Code Review Agent**: Review implementations
+   ```
+   "Review room_manager.gd, player.gd, and ball.gd for bugs and optimization"
+   ```
+
+#### Day 4: Testing
 1. **QA Agent**: Generate tests
    ```
-   "Create tests for ball physics and collisions"
+   "Create tests for room transitions, player movement, and ball physics"
    ```
 
 2. **Dev Agent**: Fix issues
    ```
-   "Fix collision detection bug"
+   "Fix ball clipping through walls in room transitions"
    ```
 
-### Day 5: Retrospective
-1. **Retrospective Agent**: Team reflection
+#### Day 5: Polish & Retrospective
+1. **Dev Agent**: Implement camera
    ```
-   "Run sprint retrospective"
+   "Implement soft-follow camera that tracks ball within room bounds"
+   ```
+
+2. **Retrospective Agent**: Team reflection
+   ```
+   "Run sprint retrospective for Phase 1 completion"
+   ```
+
+---
+
+### Phase 2: Gameplay Mechanics (Week 2)
+
+1. **Architect Agent**: Design goal and scoring systems
+   ```
+   "Design goal detection for 5 rooms with different goal configurations"
+   "Create scoring system for 3-player teams"
+   ```
+
+2. **Dev Agent**: Implement goals and scoring
+   ```
+   "Implement GoalDetector.gd and ScoringSystem.gd"
+   "Create ball reset and score update logic"
+   ```
+
+3. **Dev Agent**: Implement 3-player synchronization
+   ```
+   "Implement PlayerManager.gd for coordinating 3 simultaneous players"
+   ```
+
+4. **QA Agent**: Generate gameplay tests
+   ```
+   "Create tests for goal detection and scoring across all rooms"
    ```
 
 ---
@@ -267,12 +323,9 @@ npx bmad help
 
 # Run specific agent (via Copilot/IDE)
 # In VS Code Copilot, use:
-@bmad-agent-dev "Your question"
-@bmad-agent-architect "Your question"
-@bmad-code-review "Your code"
-
-# Create initiative
-npx bmad create-initiative "Feature: Ball Physics"
+@bmad-agent-dev "Implement RoomManager.gd for 5-room layout"
+@bmad-agent-architect "Design 3-player ball physics system"
+@bmad-code-review "Review my player.gd implementation"
 
 # View artifacts
 ls _bmad-output/
@@ -285,78 +338,100 @@ ls .agents/skills/
 
 ## 🎯 Recommended Agent for Each Game Feature
 
-### Ball Physics
+### Room Management (5-Room Cross Layout)
 - **Primary**: Agent Architect (design), Agent Dev (implement)
 - **Support**: Code Review, QA Agent (testing)
+- **Example**: @bmad-agent-dev "Create RoomManager.gd with cross-shaped room connections"
 
-### Paddle Control
+### Player Control (3-Player, Arrow Keys + Space)
 - **Primary**: Agent Dev (implement)
-- **Support**: Code Review, Agent Architect (optimization)
+- **Support**: Code Review, QA Agent (input handling tests)
+- **Example**: @bmad-agent-dev "Implement Player.gd with arrow movement and ball-facing rotation"
 
-### Level Management
+### Ball Physics (Friction, Elasticity, Room Transitions)
+- **Primary**: Agent Architect (physics design), Agent Dev (implement)
+- **Support**: Code Review, QA Agent (physics simulation tests)
+- **Example**: @bmad-agent-dev "Implement Ball.gd with Physics2D and room-to-room transitions"
+
+### Goal Detection & Scoring (3 Teams)
 - **Primary**: Agent Architect (design), Agent Dev (implement)
-- **Support**: Agent PM (planning)
+- **Support**: Code Review, QA Agent (goal detection edge cases)
+- **Example**: @bmad-agent-dev "Create GoalDetector.gd for 5-room goal zones and ScoringSystem.gd"
 
-### Scoring System
-- **Primary**: Agent Dev (implement), Code Review
-- **Support**: QA Agent (testing)
+### Camera System (Soft-Follow)
+- **Primary**: Agent Dev (implement)
+- **Support**: Code Review
+- **Example**: @bmad-agent-dev "Implement CameraController.gd with soft-follow to ball"
 
-### UI/Menu
-- **Primary**: UX Designer, Agent Dev
-- **Support**: Brainstorming (design ideas)
-
-### Game States
+### Game States & Flow
 - **Primary**: Agent Architect (design), Agent Dev (implement)
 - **Support**: Code Review
+- **Example**: @bmad-agent-dev "Create GameStateManager.gd with Menu→Countdown→Playing→GameOver states"
+
+### UI/HUD (3-Player Scores)
+- **Primary**: UX Designer, Agent Dev
+- **Support**: Brainstorming (design ideas)
+- **Example**: @bmad-agent-dev "Create HUD.gd with 3-player score display"
+
+### Testing & QA
+- **Primary**: QA Agent (test generation)
+- **Secondary**: Dev Agent (implementing fixes)
+- **Example**: @bmad-qa "Generate E2E tests for room transitions and ball physics"
 
 ---
 
 ## 📝 Tips for Working with Agents
 
-1. **Be Specific**: Provide clear requirements and context
-2. **Show Code**: When asking for review, paste your code
-3. **Ask Follow-ups**: "Can you also..." or "How would you..."
-4. **Request Examples**: "Show me an example of..."
+1. **Be Specific**: Provide clear requirements and room layout details
+2. **Show Code**: When asking for review, paste your scripts and scene trees
+3. **Ask Follow-ups**: "Can you also handle ball bouncing physics?" or "How would you optimize this?"
+4. **Request Examples**: "Show me an example of room.tscn structure"
 5. **Iterate**: Build on agent suggestions
 6. **Document Decisions**: Keep records of architecture choices
+7. **Use Diagrams**: Share room layout ASCII diagrams for clarity
 
 ### Example Interaction
 ```
-User: "Design the ball collision system"
-Architect: [Provides design with diagrams]
+User: "Design the ball collision system for 5 rooms"
+Architect: [Provides design with room-transition diagrams]
 
-User: "Can you also include physics for bouncing?"
-Architect: [Enhanced design with physics]
+User: "Can you also include physics for bouncing off players?"
+Architect: [Enhanced design with ball-player collision physics]
 
-User: "Now implement this in GDScript"
-Dev: [Provides complete ball.gd script]
+User: "Now implement this in GDScript as Ball.gd"
+Dev: [Provides complete ball.gd script with Physics2D]
 
-User: "Review this code for performance"
-Review: [Performance analysis and suggestions]
+User: "Review this code for performance and edge cases"
+Review: [Performance analysis and room-transition edge case fixes]
+
+User: "Create tests for ball physics and room transitions"
+QA: [Test suite with physics and transition scenarios]
 ```
 
 ---
 
-## 🚀 Starting Your First Initiative
+## 🚀 Starting Your First Phase 1 Initiative
 
 ```bash
 # 1. Create initiative
-npx bmad create-initiative "Projectyle MVP Phase 1"
+npx bmad create-initiative "Projectyle Phase 1 - Foundation"
 
-# 2. Ask Architect to design
-# In Copilot: @bmad-agent-architect "Design game architecture"
+# 2. Ask Architect to design systems
+# In Copilot: @bmad-agent-architect "Design 5-room layout with player and ball systems"
 
 # 3. Ask PM to plan
-# In Copilot: @bmad-agent-pm "Create sprint plan"
+# In Copilot: @bmad-agent-pm "Create sprint plan for Phase 1 (rooms, players, ball, camera)"
 
-# 4. Begin implementation
-# In Copilot: @bmad-agent-dev "Implement ball physics"
+# 4. Begin implementation with Dev
+# In Copilot: @bmad-agent-dev "Implement RoomManager.gd for cross-shaped room layout"
+# In Copilot: @bmad-agent-dev "Implement Player.gd with arrow-key movement and ball-facing"
+# In Copilot: @bmad-agent-dev "Implement Ball.gd with Physics2D and room transitions"
 
 # 5. Regular code reviews
-# In Copilot: @bmad-code-review "Review my implementation"
+# In Copilot: @bmad-code-review "Review room_manager.gd for bugs and optimization"
 
 # 6. Generate tests
-# In Copilot: @bmad-qa "Create E2E tests for ball physics"
+# In Copilot: @bmad-qa "Create tests for room transitions and player physics"
 
 # 7. End of sprint retrospective
 npx bmad retrospective
@@ -376,16 +451,17 @@ npx bmad retrospective
 - Review git commits for changes
 
 ### Need more context
-- Ask agents to review files in your project
-- Provide scene or script names
+- Ask agents to review specific files (room.gd, player.gd, etc.)
+- Provide scene tree structure
 - Share error messages or logs
+- Describe the 5-room layout visually
 
 ---
 
-## 📚 Resources for Each Agent
+## 📚 Resources
 
 **General BMAD**: https://bmadcode.com/
-**Documentation**: https://docs.bmad-method.org/
+**Godot Documentation**: https://docs.godotengine.org/4.x/
 **GitHub**: https://github.com/bmad-code-org/BMAD-METHOD/
 **Discord**: https://discord.gg/gk8jAdXWmj
 
@@ -397,10 +473,10 @@ npx bmad retrospective
 2. Enable Copilot
 3. Try your first agent command:
    ```
-   @bmad-agent-architect "Design the ball physics system"
+   @bmad-agent-architect "Design the 5-room cross-shaped arena with 3-player physics"
    ```
 
 4. Use the output to guide your implementation
 
-Happy AI-Driven Development! 🚀🎮
+Happy AI-Driven Projectyle Development! 🚀🎮⚽
 

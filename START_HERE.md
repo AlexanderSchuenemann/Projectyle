@@ -1,205 +1,297 @@
-# 🎮 Projectyle - Framework Setup Complete
+# 🚀 START HERE - Projectyle Development Guide
 
-**Date**: November 27, 2026  
-**Status**: ✅ Ready for Development  
-**Location**: `D:\Daten\Workspace\Projectyle`
+**Projectyle** is a 3-Player Air Hockey arcade game remake for Godot 4.7.2. This guide helps you get started.
 
 ---
 
-## 🚀 Start Developing Immediately
+## 📋 Five-Minute Overview
 
-### Option 1: Godot Game Development
-```bash
-cd D:\Daten\Workspace\Projectyle
-godot
-# Press F5 to run the game
+**What is Projectyle?**
+- 3-player air hockey game (like Pong, but with 3 teams)
+- 5 interconnected rooms arranged in a cross pattern
+- Players compete to score goals in opponent zones
+- Physics-based ball system with top-down camera
+
+**How to Play:**
+- **Controls**: Arrow Keys (move) + Space (boost/accelerate to ball)
+- **Goal**: Score 10 goals before opponents
+- **Win**: First team to 10 points wins
+
+**Game Layout:**
 ```
-
-### Option 2: AI-Assisted Development (Recommended)
-```bash
-cd D:\Daten\Workspace\Projectyle
-code .
-# Use @bmad-agents for development assistance
-```
-
-### Option 3: BMAD Command Line
-```bash
-cd D:\Daten\Workspace\Projectyle
-npx bmad status        # Check installation
-npx bmad help          # Get help
-npx bmad create-initiative "Ball Physics Engine"
+         [TOP ROOM]
+              │
+[LEFT]─[CENTER]─[RIGHT]
+              │
+       [BOTTOM ROOM]
 ```
 
 ---
 
-## 📚 Documentation Guide
+## 🎓 Getting Started (Choose Your Path)
 
-| Document | Purpose | Read First? |
-|----------|---------|-------------|
-| **QUICKSTART.md** | Godot development guide | ✅ Yes - Start here |
-| **BMAD_AGENTS_GUIDE.md** | How to use AI agents | ✅ Yes - 2nd priority |
-| **BMAD_INSTALLATION.md** | Framework technical details | For reference |
-| **SETUP_CHECKLIST.md** | Setup verification | For verification |
-| **SCRIPT_TEMPLATES.gd** | Code examples | When coding |
-| **README.md** | Project overview | For context |
+### Path 1️⃣: I'm New to Projectyle
+**Time**: 30 minutes
 
----
+1. ✅ Read this file (5 min) - You're reading it now!
+2. ✅ Read [GAMEPLAY_SPECIFICATION.md](GAMEPLAY_SPECIFICATION.md) (10 min) - Understand all game mechanics
+3. ✅ Read [SYSTEM_ARCHITECTURE.md](SYSTEM_ARCHITECTURE.md) (15 min) - Understand technical design
 
-## ✨ What's Installed
-
-### 🎮 Godot Framework
-- **Version**: 4.7.2
-- **Status**: Ready to use
-- **Main Scene**: `res://scenes/main.tscn`
-- **Game Manager**: `res://scripts/game_manager.gd`
-
-### 🤖 BMAD Agents Framework
-- **Version**: 6.12.4
-- **Agents**: 32 specialized AI agents
-- **Status**: Fully configured
-- **Python**: 3.10.21 (via uv)
-
-### 🔧 Development Tools
-- **Git**: Version control (7 commits)
-- **Node.js**: v24.21.0
-- **npm**: Latest
-- **uv**: Python management
+**After this**: You'll understand what we're building and how it works!
 
 ---
 
-## 🎯 Development Roadmap
+### Path 2️⃣: I'm Implementing Phase 1
+**Time**: 90 minutes
 
-### This Week: Core Gameplay
-- [ ] Ball physics engine
-- [ ] Paddle controls
-- [ ] Basic collision detection
+1. ✅ Read [GAMEPLAY_SPECIFICATION.md](GAMEPLAY_SPECIFICATION.md) (10 min)
+2. ✅ Read [SYSTEM_ARCHITECTURE.md](SYSTEM_ARCHITECTURE.md) (20 min)
+3. ✅ Read [DEVELOPMENT_ROADMAP.md](DEVELOPMENT_ROADMAP.md) (30 min) - Focus on Phase 1
+4. ✅ Start implementing following Phase 1.1-1.4 tasks
 
-### Next Week: Gameplay Features
-- [ ] Block destruction system
-- [ ] Score tracking
-- [ ] Level progression
-
-### Following Week: Polish
-- [ ] Graphics and animations
-- [ ] Sound and music
-- [ ] UI and menus
+**What you'll build in Phase 1:**
+- RoomManager.gd (5-room management)
+- Player.gd (player controls + ball rotation)
+- Ball.gd (physics + room transitions)
+- CameraController.gd (soft-follow camera)
 
 ---
 
-## 🤖 Available AI Agents
+### Path 3️⃣: I Want to Use BMAD Agents
+**Time**: 20 minutes
 
-### Implementation
-- **Dev Agent** - Write code
-- **Architect Agent** - Design systems
-- **Code Review** - Quality checks
+1. ✅ Read [BMAD_AGENTS_GUIDE.md](BMAD_AGENTS_GUIDE.md) (20 min)
 
-### Management
-- **PM Agent** - Project management
-- **PO Agent** - Product ownership
-- **UX Designer** - Interface design
+**After this**: You can use AI agents for design, coding, testing, and reviews!
 
-### Quality
-- **QA Agent** - Test generation
-- **Build Agent** - Automation
-- **Retrospective Agent** - Sprint reviews
-
-### Creative
-- **Brainstorming Agent** - Ideation
-- **Facilitate Agent** - Team collaboration
-
-**+ 22 More Specialized Agents!**
-
----
-
-## 💡 Quick Tips
-
-1. **For Architecture Questions**: Use @bmad-agent-architect
-2. **For Implementation**: Use @bmad-agent-dev
-3. **For Code Quality**: Use @bmad-code-review
-4. **For Tests**: Use @bmad-qa-generate-e2e-tests
-5. **For Ideas**: Use @bmad-brainstorming
-
----
-
-## 📂 Key Directories
-
+**Quick Example:**
 ```
-├── scenes/              # Godot scenes
-├── scripts/             # GDScript code
-├── assets/              # Graphics, audio, fonts
-├── _bmad/               # Agent framework
-├── _bmad-output/        # Agent outputs
-└── .agents/             # Agent skills
+@bmad-agent-architect "Design the 5-room cross-shaped arena with 3-player physics"
 ```
 
 ---
 
-## 🎓 Learning Path
+### Path 4️⃣: I'm Reviewing the Design
+**Time**: 60 minutes
 
-1. **Day 1**: Read QUICKSTART.md + BMAD_AGENTS_GUIDE.md
-2. **Day 2**: Create first initiative, design ball system
-3. **Day 3-4**: Implement ball physics with Agent Dev
-4. **Day 5**: Code review, generate tests
-5. **Week 2+**: Build upon foundation
+1. ✅ Read [SYSTEM_ARCHITECTURE.md](SYSTEM_ARCHITECTURE.md) (20 min)
+2. ✅ Read [DEVELOPMENT_ROADMAP.md](DEVELOPMENT_ROADMAP.md) (30 min)
+3. ✅ Provide feedback on design or suggest changes
 
 ---
 
-## ⚡ Common Commands
+## 🎯 Key Concepts to Understand
 
-```bash
-# Check BMAD
-npx bmad status
+### 1. The 5-Room Layout
+```
+Single room = 800x600 pixels
+Rooms connect at doorways
+Central room has 4 goals (one per direction)
+Side rooms have 1 goal each
+Bottom room has 2 goals
+```
 
-# Create initiative
-npx bmad create-initiative "Feature Name"
+### 2. The 3 Players & Teams
+```
+Player 1 (Top)    → Defends TOP goal
+Player 2 (Right)  → Defends RIGHT goal
+Player 3 (Left)   → Defends LEFT goal
+```
 
-# View help
-npx bmad help
+Each player controls their puck with arrow keys + space.
 
-# Git operations
-git status              # Check changes
-git add .               # Stage files
-git commit -m "..."     # Commit changes
-git log --oneline       # View history
+### 3. Ball Physics
+```
+- Friction: Slows down over time (0.98x per frame)
+- Elasticity: Bounces off walls (0.85x energy)
+- Max Speed: 600 pixels/second
+- Moves between rooms automatically
+```
 
-# Open in editor
-code .                  # VS Code
-godot                   # Godot Engine
+### 4. Scoring
+```
+- Ball enters opponent's goal = +1 point for attacker
+- First to 10 wins (configurable)
+- Ball resets to center after goal
 ```
 
 ---
 
-## 🆘 Need Help?
+## 🛠️ Technical Stack
 
-### Documentation Files
-- QUICKSTART.md - Getting started
-- BMAD_AGENTS_GUIDE.md - Using agents
-- README.md - Project overview
+| Component | Technology | Details |
+|-----------|-----------|---------|
+| **Engine** | Godot 4.7.2 | Open-source game engine |
+| **Language** | GDScript | Python-like scripting language |
+| **Physics** | Physics2D | Built-in 2D physics engine |
+| **Platform** | Windows/Linux/Mac | Multi-platform export |
+| **Target FPS** | 60 FPS | Smooth arcade gameplay |
 
-### Online Resources
-- Godot: https://docs.godotengine.org/
-- BMAD: https://bmadcode.com/
-- Discord: https://discord.gg/gk8jAdXWmj
+---
 
-### Commands
-- `npx bmad help` - Get BMAD help
-- `godot --help` - Get Godot help
+## 📁 Project Structure
+
+```
+Projectyle/
+├── 📄 GAMEPLAY_SPECIFICATION.md   ← Game rules & mechanics
+├── 📄 SYSTEM_ARCHITECTURE.md      ← Technical design
+├── 📄 DEVELOPMENT_ROADMAP.md      ← Phase 1-5 tasks
+├── 📄 BMAD_AGENTS_GUIDE.md        ← AI agent usage
+├── 🎬 scenes/                     ← Godot scene files
+├── 📝 scripts/                    ← GDScript code
+│   ├── core/                      ← Manager systems
+│   ├── player/                    ← Player logic
+│   ├── ball/                      ← Ball physics
+│   ├── ui/                        ← Menus & HUD
+│   └── managers/                  ← Audio, effects, etc.
+├── 🎨 assets/                     ← Sprites, sounds
+└── ⚙️ project.godot               ← Godot config
+```
+
+---
+
+## 🎮 Development Phases
+
+### Phase 1 (Week 1) - Foundation
+✅ **Status**: Design Complete → Ready to Start
+
+**What you'll build:**
+- Room management system
+- 3-player control system
+- Ball physics engine
+- Camera system
+
+**Deliverables**: Game is playable with 3 players, basic physics works
+
+---
+
+### Phase 2 (Week 2) - Gameplay
+⏳ **Status**: Planning
+
+**What you'll build:**
+- Goal detection
+- Scoring system
+- Room transitions
+- 3-player synchronization
+- HUD display
+
+**Deliverables**: Fully playable game with scoring
+
+---
+
+### Phases 3-5
+⏳ **Status**: Planning
+
+- Phase 3: Graphics, sounds, effects
+- Phase 4: Menus, game states, difficulty
+- Phase 5: Optimization, balance, export
+
+---
+
+## ✅ Your First Tasks
+
+### If You're a Developer
+1. [ ] Read GAMEPLAY_SPECIFICATION.md
+2. [ ] Read SYSTEM_ARCHITECTURE.md
+3. [ ] Read Phase 1 of DEVELOPMENT_ROADMAP.md
+4. [ ] Create `scripts/core/game_manager.gd`
+5. [ ] Create `scripts/core/room_manager.gd`
+6. [ ] Create `scripts/player/player.gd`
+7. [ ] Create `scripts/ball/ball.gd`
+8. [ ] Test: Player can move with arrow keys
+
+### If You're an Architect
+1. [ ] Read SYSTEM_ARCHITECTURE.md
+2. [ ] Review the 13 core systems
+3. [ ] Validate room layout and player roles
+4. [ ] Check ball physics parameters
+
+### If You're a Project Manager
+1. [ ] Read DEVELOPMENT_ROADMAP.md
+2. [ ] Break down Phase 1 into 5-day sprints
+3. [ ] Identify dependencies
+4. [ ] Plan resource allocation
+
+---
+
+## 🤔 Common Questions
+
+**Q: Where do I start coding?**
+A: Begin with Phase 1.1 in DEVELOPMENT_ROADMAP.md (RoomManager). Use @bmad-agent-dev for implementation help.
+
+**Q: Do I need to know Godot?**
+A: Basic understanding helps, but SYSTEM_ARCHITECTURE.md explains everything. Use Godot docs for reference.
+
+**Q: How do I use BMAD agents?**
+A: Read BMAD_AGENTS_GUIDE.md for examples. Quick start: `@bmad-agent-dev "Create RoomManager.gd"`
+
+**Q: What if I find a mistake in the design?**
+A: Great! Create an issue or use @bmad-agent-architect to discuss improvements.
+
+**Q: How long does Phase 1 take?**
+A: Estimated 1 week (40 hours) for experienced developer, longer for learning.
+
+---
+
+## 🚀 Next Steps
+
+### Option A: Dive Into Details
+👉 Read [GAMEPLAY_SPECIFICATION.md](GAMEPLAY_SPECIFICATION.md) (10 minutes)
+
+### Option B: Start Implementing
+👉 Read [SYSTEM_ARCHITECTURE.md](SYSTEM_ARCHITECTURE.md) (15 minutes)
+👉 Read [DEVELOPMENT_ROADMAP.md](DEVELOPMENT_ROADMAP.md) Phase 1 (20 minutes)
+👉 Create first GDScript file
+
+### Option C: Use AI Agents
+👉 Read [BMAD_AGENTS_GUIDE.md](BMAD_AGENTS_GUIDE.md) (20 minutes)
+👉 Ask an agent for help: `@bmad-agent-architect "Explain the game architecture"`
+
+### Option D: Review Design
+👉 Read [SYSTEM_ARCHITECTURE.md](SYSTEM_ARCHITECTURE.md)
+👉 Provide design feedback
+
+---
+
+## 📚 Quick Reference
+
+| Want to know about... | Read this... |
+|----------------------|-------------|
+| Game rules & controls | GAMEPLAY_SPECIFICATION.md |
+| Technical systems | SYSTEM_ARCHITECTURE.md |
+| Phase 1 tasks | DEVELOPMENT_ROADMAP.md |
+| Using AI agents | BMAD_AGENTS_GUIDE.md |
+| Godot help | https://docs.godotengine.org/4.x/ |
+| GDScript help | https://docs.godotengine.org/4.x/tutorials/scripting/gdscript/ |
+
+---
+
+## 💡 Tips for Success
+
+1. **Read the docs** - They're comprehensive and clear
+2. **Use BMAD agents** - They accelerate development significantly
+3. **Code incrementally** - Test after each small feature
+4. **Follow the roadmap** - Don't skip phases or tasks
+5. **Ask questions** - Use agents or project lead if stuck
+6. **Keep it simple** - Start with MVP, add complexity later
 
 ---
 
 ## 🎉 You're Ready!
 
-Your development environment is fully set up with:
-- ✅ Modern game engine (Godot 4.7.2)
-- ✅ AI-powered development framework (BMAD)
-- ✅ 32 specialized AI agents
-- ✅ Comprehensive documentation
-- ✅ Version control (Git)
+You have everything you need to build Projectyle. Choose your path above and get started!
 
-**Start building your game now!** 🚀
+**Questions?** Use agents:
+```bash
+@bmad-agent-architect "Explain [topic] for Projectyle"
+@bmad-agent-dev "Help me implement [feature]"
+@bmad-code-review "Review my [script_name].gd"
+```
+
+**Let's build Projectyle! 🚀🎮**
 
 ---
 
-**Questions?** Check the documentation files or visit:
-- BMAD Discord: https://discord.gg/gk8jAdXWmj
-- Godot Community: https://godotengine.org/community
+**Version**: 1.0  
+**Last Updated**: 2026-11-27  
+**Status**: Ready for Development

@@ -1,0 +1,536 @@
+================================================================================
+  PROJECTYLE - GODOT 4.7.2 GAME ARCHITECTURE - BMAD DESIGN
+================================================================================
+
+PROJECT: Projectyle (Air Hockey Game)
+ENGINE: Godot 4.7.2
+ARCHITECTURE: Component-Based, Manager-Coordinated
+LANGUAGE: GDScript
+STATUS: ✅ DESIGN COMPLETE - Ready for Implementation
+
+================================================================================
+GAME CONCEPT
+================================================================================
+
+Projectyle ist ein klassisches Air-Hockey Spiel mit:
+- 2 lokale Spieler (Keyboard-Steuerung)
+- Ein Ball in der Mitte, der von Wänden abprallt
+- Ziel: Ball ins gegnerische Goal treffen
+- Physik-basiert mit Gravity/Reibung
+- Score System (First to 10 wins)
+
+================================================================================
+DOCUMENTATION FILES CREATED
+================================================================================
+
+1. ARCHITECTURE.md (19.2 KB)
+   - Komplette Systemarchitektur
+   - High-Level Diagrams
+   - Komponenten-Breakdown
+   - Physics-Anforderungen
+   - Input Systems
+   - State Management
+   - Implementierungsschritte
+   
+   👉 START HERE für vollständiges Verständnis
+
+2. IMPLEMENTATION_GUIDE.md (18.9 KB)
+   - Phase 1-2 Implementation Details
+   - Komplette Code-Snippets
+   - Manager-Klassen Code
+   - Physics Setup
+   - Paddle Controller Code
+   - Collision Manager Framework
+   - Testing-Checkliste
+   
+   👉 Verwendung bei Code-Implementierung
+
+3. COMPONENTS.md (14.0 KB)
+   - Detaillierte Component-Spezifikationen
+   - Jede Manager-Klasse:
+     * Eigenschaften
+     * Signals
+     * Methoden
+     * Abhängigkeiten
+   - Physics-Komponenten
+   - Utility-Komponenten
+   - Signal-Flow Diagramme
+   
+   👉 Referenz während Entwicklung
+
+4. BMAD_ARCHITECTURE_GUIDE.md (16.4 KB)
+   - Übersicht & Zusammenfassung
+   - Game Concept
+   - Architecture Overview
+   - Gameplay Loop
+   - File Structure
+   - Implementation Roadmap
+   - Testing Strategy
+   - Debugging Guide
+   
+   👉 Einstieg für neue Team-Mitglieder
+
+================================================================================
+SYSTEM ARCHITECTURE (High-Level)
+================================================================================
+
+Schichtenarchitektur:
+┌─────────────────────────────────────┐
+│    APPLICATION (UI/Menus)           │
+├─────────────────────────────────────┤
+│    GAME LOGIC (Managers)            │
+├─────────────────────────────────────┤
+│    PHYSICS (Godot Physics2D)        │
+├─────────────────────────────────────┤
+│    INPUT/OUTPUT (Keyboard/Display)  │
+└─────────────────────────────────────┘
+
+Manager-Koordination:
+GameManager (Root)
+  ├─ InputManager (Keyboard Input)
+  ├─ ScoreManager (Scoring & Win Condition)
+  ├─ ArenaManager (Level Layout)
+  ├─ CollisionManager (Physics Interactions)
+  ├─ UIManager (Display & Menus)
+  └─ AudioManager (Sound Control)
+
+================================================================================
+KEY COMPONENTS (8 Manager Classes)
+================================================================================
+
+1. GAMEMANAGER (game_manager.gd)
+   - Central coordinator
+   - State Machine (MENU → STARTING → PLAYING → PAUSED/GAME_OVER)
+   - Subsystem initialization
+   - Signal routing
+
+2. INPUTMANAGER (input_manager.gd)
+   - Keyboard input handling
+   - Input action mapping
+   - Player-specific input routing
+   
+   Controls:
+   P1: A/D (Move Left/Right)
+   P2: Arrow Keys (Move Left/Right)
+   Global: SPACE (Start), P (Pause), ESC (Quit)
+
+3. SCOREMANAGER (score_manager.gd)
+   - Point tracking (Player 1 & 2)
+   - Win condition checking (First to 10)
+   - Score event signals
+
+4. ARENAMANAGER (arena_manager.gd)
+   - Game field setup
+   - Wall creation (StaticBody2D)
+   - Ball & Paddle initialization
+   - Goal zone definition
+
+5. COLLISIONMANAGER (collision_manager.gd)
+   - Detects ball-paddle collisions
+   - Detects ball-wall collisions
+   - Detects goals (ball in goal zone)
+   - Applies physics responses
+
+6. UIMANAGER (ui_manager.gd)
+   - Manages UI screens (Main Menu, HUD, Pause, GameOver)
+   - Screen transitions
+   - Display updates
+
+7. AUDIOMANAGER (audio_manager.gd)
+   - Sound effect playback (paddle, bounce, goal)
+   - Background music control
+   - Volume management
+
+8. GAMESTATE (utils/game_state.gd)
+   - Enumerations & Constants
+   - Game configuration values
+
+================================================================================
+PHYSICS COMPONENTS
+================================================================================
+
+Ball (RigidBody2D)
+  - Size: 10x10 (Radius 5)
+  - Color: Yellow
+  - Physics:
+    * Speed: 300 px/s (initial)
+    * Max Speed: 500 px/s
+    * Damping: 0.98 (slight friction)
+    * Gravity: 0 (no gravity)
+    * Elasticity: 0.95 (bounce)
+
+Paddle (CharacterBody2D) × 2
+  - Size: 20x100
+  - Colors: Blue (P1), Red (P2)
+  - Position: P1 at x=30, P2 at x=770
+  - Speed: 400 px/s
+  - Movement: Up/Down only, bounded in arena
+
+Walls (StaticBody2D) × 4
+  - Top, Bottom: Full width, 10px thick
+  - Left, Right: Flanking goal zones
+  - Material: Immovable
+
+================================================================================
+GAME STATES & TRANSITIONS
+================================================================================
+
+MENU
+  ↓ [Player presses SPACE]
+  
+STARTING
+  - Reset game data
+  - Initialize arena
+  ↓ [Ready to play]
+  
+PLAYING
+  ↔ PAUSED [Player presses P]
+  ↓ [Score reaches 10]
+  
+GAME_OVER
+  - Show winner
+  ↓ [Player presses ESC]
+  
+MENU (cycle repeats)
+
+================================================================================
+SIGNAL FLOW EXAMPLE: GOAL SCORED
+================================================================================
+
+Ball crosses goal line
+  ↓
+CollisionManager detects goal
+  ├─ Emits: goal_scored(player_id)
+  ↓
+ScoreManager receives signal
+  ├─ Updates score
+  ├─ Emits: score_changed(player, new_score)
+  ├─ Checks win condition
+  ├─ If winner: Emits: player_won(winner_id)
+  ↓
+GameManager receives player_won
+  ├─ Calls: set_game_state(GAME_OVER)
+  ├─ Emits: game_over(winner)
+  ↓
+UIManager receives game_over
+  └─ Calls: show_game_over_screen(winner)
+
+================================================================================
+IMPLEMENTATION PHASES
+================================================================================
+
+PHASE 1 (Week 1-2): Framework
+  ✅ Game Manager & State Machine
+  ✅ Input Manager
+  ✅ Score Manager
+  ✅ Arena Manager (basic)
+  Goal: Framework complete
+
+PHASE 2 (Week 3-4): Gameplay
+  ✅ Ball Physics
+  ✅ Paddle Controllers
+  ✅ Collision Detection & Response
+  ✅ Goal Detection & Scoring
+  Goal: Playable core game
+
+PHASE 3 (Week 5-6): Polish
+  ✅ UI System (HUD, Menus)
+  ✅ Audio Manager (SFX, Music)
+  ✅ Visual Polish (Sprites, Effects)
+  Goal: Complete user experience
+
+PHASE 4 (Week 7+): Testing & Export
+  ✅ QA Testing
+  ✅ Performance Optimization
+  ✅ Build & Export
+  Goal: Shipping product
+
+================================================================================
+FILE STRUCTURE (Post-Implementation)
+================================================================================
+
+Projectyle/
+├── scenes/
+│   ├── main.tscn                     [Main game scene]
+│   ├── menus/
+│   │   ├── main_menu.tscn            [Start screen]
+│   │   ├── pause_menu.tscn           [Pause overlay]
+│   │   └── game_over_screen.tscn     [End screen]
+│   ├── game_objects/
+│   │   ├── ball.tscn
+│   │   ├── paddle1.tscn
+│   │   ├── paddle2.tscn
+│   │   └── arena.tscn
+│   └── ui/
+│       └── hud.tscn
+│
+├── scripts/
+│   ├── managers/
+│   │   ├── game_manager.gd           [🎯 START]
+│   │   ├── input_manager.gd
+│   │   ├── score_manager.gd
+│   │   ├── arena_manager.gd
+│   │   ├── collision_manager.gd
+│   │   ├── ui_manager.gd
+│   │   └── audio_manager.gd
+│   ├── physics/
+│   │   ├── ball.gd
+│   │   └── physics_config.gd
+│   ├── paddles/
+│   │   ├── paddle.gd
+│   │   ├── paddle1.gd
+│   │   └── paddle2.gd
+│   ├── ui/
+│   │   ├── hud_controller.gd
+│   │   └── menu_controller.gd
+│   └── utils/
+│       └── game_state.gd
+│
+├── assets/
+│   ├── sprites/
+│   ├── sounds/sfx/
+│   ├── sounds/music/
+│   └── fonts/
+│
+├── ARCHITECTURE.md                   [Full documentation]
+├── IMPLEMENTATION_GUIDE.md           [Code implementation]
+├── COMPONENTS.md                     [Detailed specs]
+├── BMAD_ARCHITECTURE_GUIDE.md        [Quick overview]
+└── README.md
+
+================================================================================
+KEY TECHNICAL DECISIONS
+================================================================================
+
+1. ✅ Godot Physics2D (not custom)
+   - Built-in collision detection
+   - Proven performance
+   - Easy debugging
+
+2. ✅ GDScript (not C#)
+   - Native to Godot
+   - Faster iteration
+   - Easier for game logic
+
+3. ✅ Manager-Based Architecture
+   - Modular design
+   - Easy to test
+   - Scalable
+
+4. ✅ Signal-Based Communication
+   - Loose coupling
+   - Event-driven
+   - Flexible
+
+5. ✅ 2D Gameplay (not 3D)
+   - Simpler physics
+   - Better performance
+   - Classic arcade style
+
+================================================================================
+PERFORMANCE TARGETS
+================================================================================
+
+Frame Rate:        60 FPS (locked)
+Input Latency:     < 16ms (1 frame)
+Memory Usage:      < 100 MB
+Startup Time:      < 2 seconds
+Collision Checks:  60 Hz (Godot default)
+
+================================================================================
+TESTING STRATEGY
+================================================================================
+
+Unit Tests (Each Component):
+  - GameManager state transitions
+  - Input mapping & registration
+  - Score calculations
+  - Physics calculations
+
+Integration Tests (Combined Systems):
+  - Game loop stability
+  - Signal connectivity
+  - Collision accuracy
+  - Score update flow
+
+System Tests (Full Game):
+  - Complete game session
+  - UI responsiveness
+  - Audio playback
+  - 60 FPS stability
+
+================================================================================
+GODOT PROJECT SETTINGS (Existing)
+================================================================================
+
+✅ Engine: Godot 4.7.2
+✅ Physics: GodotPhysics2D
+✅ Rendering: GL Compatibility
+✅ Resolution: 800x600
+✅ Main Scene: res://scenes/main.tscn
+
+================================================================================
+QUICK START IMPLEMENTATION
+================================================================================
+
+Step 1: Create GameState utility class
+  → scripts/utils/game_state.gd
+  → Define enums & constants
+
+Step 2: Create GameManager
+  → scripts/managers/game_manager.gd
+  → State machine core
+
+Step 3: Create InputManager
+  → scripts/managers/input_manager.gd
+  → Keyboard handling
+
+Step 4: Create ScoreManager
+  → scripts/managers/score_manager.gd
+  → Score tracking
+
+Step 5: Create ArenaManager
+  → scripts/managers/arena_manager.gd
+  → Level setup
+
+Step 6: Create Ball & Paddles
+  → scripts/physics/ball.gd
+  → scripts/paddles/paddle.gd
+
+Step 7: Create CollisionManager
+  → scripts/managers/collision_manager.gd
+  → Physics interactions
+
+Step 8: Create UIManager
+  → scripts/managers/ui_manager.gd
+  → Display management
+
+Step 9: Wire signals
+  → Connect all managers
+
+Step 10: Test!
+  → Run game in editor
+  → Test each phase
+
+================================================================================
+COMMON PITFALLS & SOLUTIONS
+================================================================================
+
+❌ Ball tunnels through walls
+   ✅ Solution: Increase physics update rate
+
+❌ Input feels laggy
+   ✅ Solution: Check input in _input() not _process()
+
+❌ Score doesn't update
+   ✅ Solution: Verify signal connections
+
+❌ Paddle doesn't move
+   ✅ Solution: Reset direction after each update
+
+❌ FPS drops
+   ✅ Solution: Optimize collision checks with layers/masks
+
+================================================================================
+DEVELOPER GUIDE
+================================================================================
+
+1. Read ARCHITECTURE.md first (45 min)
+   → Understand the full system design
+
+2. Read IMPLEMENTATION_GUIDE.md (60 min)
+   → See actual code snippets
+
+3. Read COMPONENTS.md (30 min)
+   → Reference specific components
+
+4. Use BMAD_ARCHITECTURE_GUIDE.md (20 min)
+   → Overview & quick reference
+
+5. Code Implementation (Phase 1-2)
+   → Follow the detailed steps in Implementation Guide
+
+6. Test & Iterate
+   → Run after each phase
+   → Debug with print statements
+   → Optimize based on profiling
+
+================================================================================
+SUCCESS CRITERIA (End of Implementation)
+================================================================================
+
+✅ Game starts to Main Menu
+✅ Player can start game
+✅ Ball moves with physics
+✅ Paddles respond to input
+✅ Collisions work (walls, paddles, goals)
+✅ Score updates on goals
+✅ Game detects winner (10 points)
+✅ Game Over screen shows winner
+✅ Players can return to menu
+✅ Game runs at 60 FPS consistently
+✅ All code is documented
+✅ No lag or input latency
+
+================================================================================
+RESOURCES
+================================================================================
+
+📚 Godot Documentation:
+   https://docs.godotengine.org/
+
+📺 Godot Physics2D:
+   https://docs.godotengine.org/en/stable/tutorials/physics/using_2d_physics/
+
+🔗 GDScript Guide:
+   https://docs.godotengine.org/en/stable/tutorials/scripting/gdscript/
+
+================================================================================
+ARCHITECTURE SIGN-OFF
+================================================================================
+
+Architecture Design:  ✅ COMPLETE
+Documentation:        ✅ COMPLETE
+Code Examples:        ✅ PROVIDED
+Implementation Path:  ✅ DEFINED
+Testing Strategy:     ✅ DEFINED
+
+Status: 🚀 READY FOR IMPLEMENTATION
+
+================================================================================
+CONTACT & SUPPORT
+================================================================================
+
+For architecture questions:
+  1. Read ARCHITECTURE.md
+  2. Read IMPLEMENTATION_GUIDE.md
+  3. Check COMPONENTS.md for specific details
+  4. Consult Godot official documentation
+
+For implementation help:
+  1. Follow IMPLEMENTATION_GUIDE.md step-by-step
+  2. Reference code examples in the guide
+  3. Test after each component
+  4. Use Godot debugger for issues
+
+================================================================================
+DOCUMENT VERSION HISTORY
+================================================================================
+
+v1.0 - 2026-11-27
+  ✅ Initial architecture design
+  ✅ All 4 documentation files created
+  ✅ Component specifications complete
+  ✅ Implementation roadmap defined
+  Status: Ready for development
+
+================================================================================
+
+Generated by: BMAD Agent Architect
+Godot Version: 4.7.2
+Project: Projectyle
+Date: 2026-11-27
+
+🎮 Ready to build an awesome Air Hockey game! 🎮
+
+================================================================================
