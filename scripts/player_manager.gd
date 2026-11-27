@@ -31,7 +31,7 @@ func _process(_delta: float) -> void:
 	pass
 
 func _input(event: InputEvent) -> void:
-	# Handle keyboard input
+	# Handle keyboard input - KEY DOWN
 	if event is InputEventKey and event.pressed:
 		match event.keycode:
 			KEY_LEFT, KEY_A:
@@ -44,16 +44,17 @@ func _input(event: InputEvent) -> void:
 				current_input.y = 1.0
 			KEY_SPACE:
 				current_boost = true
+	# Handle keyboard input - KEY UP
 	elif event is InputEventKey and not event.pressed:
 		match event.keycode:
 			KEY_LEFT, KEY_A:
-				current_input.x = 0.0
+				current_input.x = 0.0 if current_input.x < 0 else current_input.x
 			KEY_RIGHT, KEY_D:
-				current_input.x = 0.0
+				current_input.x = 0.0 if current_input.x > 0 else current_input.x
 			KEY_UP, KEY_W:
-				current_input.y = 0.0
+				current_input.y = 0.0 if current_input.y < 0 else current_input.y
 			KEY_DOWN, KEY_S:
-				current_input.y = 0.0
+				current_input.y = 0.0 if current_input.y > 0 else current_input.y
 			KEY_SPACE:
 				current_boost = false
 
@@ -102,7 +103,7 @@ func update_input(_delta: float) -> void:
 	var input_vector = current_input.normalized()
 	var is_boosting = current_boost
 	
-	if input_vector.length() > 0:
+	if input_vector.length() > 0 or is_boosting:
 		print("Player Input: %s (boost: %s)" % [input_vector, is_boosting])
 	
 	player_0.update_input(input_vector, is_boosting)
