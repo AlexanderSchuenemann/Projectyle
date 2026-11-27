@@ -111,15 +111,21 @@ func check_goal_collision() -> void:
 		return
 	
 	var goals = room_manager.get_goal_zones()
+	var was_in_goal = is_in_goal
+	var currently_in_goal = false
 	
 	for goal in goals:
 		# Check if ball is within goal zone
 		var goal_rect = Rect2(goal.position - goal.size / 2, goal.size)
 		if goal_rect.has_point(position):
-			# Goal scored!
-			emit_signal("goal_scored", goal.zone_id, goal.team_defending)
-			print("GOAL SCORED! Zone: %s, Team: %d" % [goal.zone_id, goal.team_defending])
-			is_in_goal = true
+			currently_in_goal = true
+			# Only register goal ONCE when entering the goal zone
+			if not was_in_goal:
+				emit_signal("goal_scored", goal.zone_id, goal.team_defending)
+				print("GOAL SCORED! Zone: %s, Team: %d" % [goal.zone_id, goal.team_defending])
+			break  # Only one goal at a time
+	
+	is_in_goal = currently_in_goal
 
 func reset_position() -> void:
 	# Reset ball to center of center room (1200, 1200)

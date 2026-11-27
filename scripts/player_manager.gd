@@ -17,6 +17,10 @@ var spawn_positions: Dictionary = {
 	3: Vector2(900, 1200),    # Player 3 (AI later) - left
 }
 
+# Input state
+var current_input: Vector2 = Vector2.ZERO
+var current_boost: bool = false
+
 func _ready() -> void:
 	print("PlayerManager: Initializing...")
 	spawn_players()
@@ -25,6 +29,33 @@ func _ready() -> void:
 func _process(_delta: float) -> void:
 	# Update is handled by GameManager
 	pass
+
+func _input(event: InputEvent) -> void:
+	# Handle keyboard input
+	if event is InputEventKey and event.pressed:
+		match event.keycode:
+			KEY_LEFT, KEY_A:
+				current_input.x = -1.0
+			KEY_RIGHT, KEY_D:
+				current_input.x = 1.0
+			KEY_UP, KEY_W:
+				current_input.y = -1.0
+			KEY_DOWN, KEY_S:
+				current_input.y = 1.0
+			KEY_SPACE:
+				current_boost = true
+	elif event is InputEventKey and not event.pressed:
+		match event.keycode:
+			KEY_LEFT, KEY_A:
+				current_input.x = 0.0
+			KEY_RIGHT, KEY_D:
+				current_input.x = 0.0
+			KEY_UP, KEY_W:
+				current_input.y = 0.0
+			KEY_DOWN, KEY_S:
+				current_input.y = 0.0
+			KEY_SPACE:
+				current_boost = false
 
 func spawn_players() -> void:
 	print("Spawning players...")
@@ -66,22 +97,10 @@ func update_input(_delta: float) -> void:
 	if players.is_empty():
 		return
 	
-	# Player 0: Keyboard input
+	# Player 0: Use current_input from _input()
 	var player_0 = players[0]
-	var input_x = 0.0
-	if Input.is_action_pressed("ui_left"):
-		input_x -= 1.0
-	if Input.is_action_pressed("ui_right"):
-		input_x += 1.0
-	
-	var input_y = 0.0
-	if Input.is_action_pressed("ui_up"):
-		input_y -= 1.0
-	if Input.is_action_pressed("ui_down"):
-		input_y += 1.0
-	
-	var input_vector = Vector2(input_x, input_y).normalized()
-	var is_boosting = Input.is_action_pressed("ui_accept")
+	var input_vector = current_input.normalized()
+	var is_boosting = current_boost
 	
 	if input_vector.length() > 0:
 		print("Player Input: %s (boost: %s)" % [input_vector, is_boosting])
