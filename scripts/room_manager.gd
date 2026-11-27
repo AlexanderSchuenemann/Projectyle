@@ -173,17 +173,17 @@ func _create_room(room_name: String, room_position: Vector2):
 		
 		# Draw 4 doors with rounded corners (using Circle shapes as visual guides)
 		# Top Door
-		_add_door_visual(room, room_position + Vector2(ROOM_SIZE.x / 2, 0), "top")
+		_add_door_visual(room_position + Vector2(ROOM_SIZE.x / 2, 0), "top")
 		# Bottom Door  
-		_add_door_visual(room, room_position + Vector2(ROOM_SIZE.x / 2, ROOM_SIZE.y), "bottom")
+		_add_door_visual(room_position + Vector2(ROOM_SIZE.x / 2, ROOM_SIZE.y), "bottom")
 		# Left Door
-		_add_door_visual(room, room_position + Vector2(0, ROOM_SIZE.y / 2), "left")
+		_add_door_visual(room_position + Vector2(0, ROOM_SIZE.y / 2), "left")
 		# Right Door
-		_add_door_visual(room, room_position + Vector2(ROOM_SIZE.x, ROOM_SIZE.y / 2), "right")
+		_add_door_visual(room_position + Vector2(ROOM_SIZE.x, ROOM_SIZE.y / 2), "right")
 	
 	return room
 
-func _add_door_visual(room: Node, position: Vector2, direction: String) -> void:
+func _add_door_visual(position: Vector2, direction: String) -> void:
 	# Draw visual door markers (open circles at door positions)
 	var door_size = 30
 	
