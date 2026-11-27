@@ -35,6 +35,8 @@ var collision_shape: CollisionShape2D
 var sprite_2d: Sprite2D
 
 func _ready() -> void:
+	print("Player %d _ready() called at position %s" % [player_number, position])
+	
 	collision_shape = CollisionShape2D.new()
 	var circle_shape = CircleShape2D.new()
 	circle_shape.radius = RADIUS
@@ -56,11 +58,14 @@ func _ready() -> void:
 	add_child(sprite_2d)
 	
 	z_index = 1
+	visible = true
 	
 	if attributes == null:
 		attributes = preload("res://scripts/player_attributes.gd").new()
 	
-	print("Player %d spawned at %s" % [player_number, position])
+	print("✓ Player %d initialized: sprite=%s, visible=%s, in_tree=%s" % [
+		player_number, sprite_2d.texture != null, visible, is_inside_tree()
+	])
 
 func update_input(input_vec: Vector2, boosting: bool) -> void:
 	input_vector = input_vec.normalized()

@@ -29,7 +29,7 @@ func _process(_delta: float) -> void:
 func spawn_players() -> void:
 	print("Spawning players...")
 	
-	# Create 5 players
+	# Create 3 players
 	for i in range(1, player_count + 1):
 		var player = preload("res://scripts/player.gd").new()
 		player.name = "Player_%d" % i
@@ -49,11 +49,11 @@ func spawn_players() -> void:
 		# Create attributes based on team
 		player.attributes = _create_player_attributes(player.team_id)
 		
-		# Set references
+		# Set references BEFORE add_child
 		player.ball = ball
 		player.room_manager = room_manager
 		
-		# Add to scene
+		# Add to scene - this triggers _ready()
 		add_child(player)
 		players.append(player)
 		

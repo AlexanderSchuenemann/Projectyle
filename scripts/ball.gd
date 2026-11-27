@@ -36,34 +36,28 @@ var sprite_2d: Sprite2D
 signal goal_scored(goal_zone: String, team_id: int)
 
 func _ready() -> void:
-	# Create collision shape
+	print("Ball _ready() called at position %s" % position)
+	
 	collision_shape = CollisionShape2D.new()
 	var circle_shape = CircleShape2D.new()
 	circle_shape.radius = RADIUS
 	collision_shape.shape = circle_shape
 	add_child(collision_shape)
 	
-	# Create sprite
 	sprite_2d = Sprite2D.new()
 	var sprite_path = "res://assets/sprites/Ball.png"
 	sprite_2d.texture = load(sprite_path)
 	sprite_2d.centered = true
-	sprite_2d.scale = Vector2(SPRITE_SCALE, SPRITE_SCALE)  # Use constant for easy adjustment
+	sprite_2d.scale = Vector2(SPRITE_SCALE, SPRITE_SCALE)
 	add_child(sprite_2d)
 	
-	# Set z-index for rendering
 	z_index = 2
-	
-	# Start at center of center room
 	position = Vector2(1200, 1200)
+	visible = true
 	
-	# DEBUG OUTPUT
-	print("=== BALL DEBUG ===")
-	print("Ball spawned at: ", position)
-	print("Ball sprite loaded: ", sprite_2d.texture)
-	print("Ball sprite scale: ", sprite_2d.scale)
-	print("Ball z_index: ", z_index)
-	print("Ball initialized at %s (Center room center)" % position)
+	print("✓ Ball initialized: sprite=%s, visible=%s, in_tree=%s, pos=%s" % [
+		sprite_2d.texture != null, visible, is_inside_tree(), position
+	])
 
 func update_physics(delta: float) -> void:
 	# 1. Apply friction

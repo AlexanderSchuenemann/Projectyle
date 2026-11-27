@@ -48,37 +48,38 @@ func _process(delta: float) -> void:
 func _initialize_systems() -> void:
 	print("Initializing core systems...")
 	
-	# Create RoomManager
+	# Create RoomManager FIRST
 	room_manager = preload("res://scripts/room_manager.gd").new()
 	room_manager.name = "RoomManager"
 	add_child(room_manager)
-	print("✓ RoomManager created")
+	await room_manager.tree_entered
+	print("✓ RoomManager created and initialized")
 	
-	# Create PlayerManager
-	player_manager = preload("res://scripts/player_manager.gd").new()
-	player_manager.name = "PlayerManager"
-	add_child(player_manager)
-	print("✓ PlayerManager created")
-	
-	# Create Ball
+	# Create Ball SECOND
 	ball = preload("res://scripts/ball.gd").new()
 	ball.name = "Ball"
+	ball.room_manager = room_manager  # Set reference BEFORE add_child
 	add_child(ball)
-	print("✓ Ball created")
+	await ball.tree_entered
+	print("✓ Ball created at position: %s" % ball.position)
 	
-	# Create CameraController
+	# Create PlayerManager THIRD
+	player_manager = preload("res://scripts/player_manager.gd").new()
+	player_manager.name = "PlayerManager"
+	player_manager.ball = ball  # Set references BEFORE add_child
+	player_manager.room_manager = room_manager
+	add_child(player_manager)
+	await player_manager.tree_entered
+	print("✓ PlayerManager created with %d players" % player_manager.players.size())
+	
+	# Create CameraController LAST
 	camera_controller = preload("res://scripts/camera_controller.gd").new()
 	camera_controller.name = "CameraController"
-	add_child(camera_controller)
-	print("✓ CameraController created")
-	
-	# Give references to each system
-	player_manager.ball = ball
-	player_manager.room_manager = room_manager
-	ball.room_manager = room_manager
-	ball.player_manager = player_manager
-	camera_controller.ball = ball
+	camera_controller.ball = ball  # Set reference BEFORE add_child
 	camera_controller.room_manager = room_manager
+	add_child(camera_controller)
+	await camera_controller.tree_entered
+	print("✓ CameraController created")
 
 func _connect_signals() -> void:
 	print("Connecting signals...")
