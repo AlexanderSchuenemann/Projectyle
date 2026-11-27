@@ -24,7 +24,6 @@ var collision_shape: CollisionShape2D
 
 # Signals
 signal goal_scored(goal_zone: String, team_id: int)
-signal room_changed(room_name: String)
 
 func _ready() -> void:
 	# Create collision shape
@@ -83,9 +82,10 @@ func check_room_walls() -> void:
 		if ball_max.x >= wall_min.x and ball_min.x <= wall_max.x and \
 		   ball_max.y >= wall_min.y and ball_min.y <= wall_max.y:
 			
-			# Reflect velocity based on wall normal
-			ball_velocity = ball_velocity.reflect(wall.normal)
-			ball_velocity *= ELASTICITY
+			# Reflect velocity based on wall normal (only if velocity exists)
+			if ball_velocity.length_squared() > 0:
+				ball_velocity = ball_velocity.reflect(wall.normal)
+				ball_velocity *= ELASTICITY
 			
 			# Push ball out of wall
 			if wall.normal.x != 0:  # Vertical wall

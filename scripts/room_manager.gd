@@ -17,7 +17,7 @@ class Room:
 	var goals: Array = []
 	var walls: Array = []
 	var doors: Array = []
-	var floor: ColorRect
+	var floor_area: ColorRect
 	var area_2d: Node2D
 
 class Goal:
@@ -41,7 +41,6 @@ class Door:
 # Signals
 signal room_changed(room_name: String)
 signal door_entered(from_room: String, to_room: String)
-signal door_exited(room_name: String)
 
 func _ready() -> void:
 	print("RoomManager: Initializing...")
@@ -49,7 +48,7 @@ func _ready() -> void:
 	switch_room("center")
 	print("RoomManager: Ready! Loaded %d rooms" % rooms.size())
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	# Check for room transitions (handled by ball/player managers)
 	pass
 
@@ -115,26 +114,26 @@ func load_rooms() -> void:
 	
 	print("All rooms loaded successfully!")
 
-func _create_room(room_name: String, world_position: Vector2):
+func _create_room(room_name: String, room_position: Vector2):
 	var room = Room.new()
 	room.name = room_name
-	room.position = world_position
+	room.position = room_position
 	room.size = ROOM_SIZE
 	
 	# Create visual floor
-	var floor = ColorRect.new()
-	floor.position = world_position
-	floor.size = ROOM_SIZE
-	floor.color = Color.DARK_GRAY
-	add_child(floor)
-	room.floor = floor
+	var floor_area = ColorRect.new()
+	floor_area.position = room_position
+	floor_area.size = ROOM_SIZE
+	floor_area.color = Color.DARK_GRAY
+	add_child(floor_area)
+	room.floor_area = floor_area
 	
 	# Create walls (4 sides)
 	var walls_data = [
-		{"pos": Vector2(world_position.x + ROOM_SIZE.x / 2, world_position.y + ROOM_MARGIN), "size": Vector2(ROOM_SIZE.x, ROOM_MARGIN), "normal": Vector2(0, 1)},  # Top
-		{"pos": Vector2(world_position.x + ROOM_SIZE.x / 2, world_position.y + ROOM_SIZE.y - ROOM_MARGIN), "size": Vector2(ROOM_SIZE.x, ROOM_MARGIN), "normal": Vector2(0, -1)},  # Bottom
-		{"pos": Vector2(world_position.x + ROOM_MARGIN, world_position.y + ROOM_SIZE.y / 2), "size": Vector2(ROOM_MARGIN, ROOM_SIZE.y), "normal": Vector2(1, 0)},  # Left
-		{"pos": Vector2(world_position.x + ROOM_SIZE.x - ROOM_MARGIN, world_position.y + ROOM_SIZE.y / 2), "size": Vector2(ROOM_MARGIN, ROOM_SIZE.y), "normal": Vector2(-1, 0)}  # Right
+		{"pos": Vector2(room_position.x + ROOM_SIZE.x / 2, room_position.y + ROOM_MARGIN), "size": Vector2(ROOM_SIZE.x, ROOM_MARGIN), "normal": Vector2(0, 1)},  # Top
+		{"pos": Vector2(room_position.x + ROOM_SIZE.x / 2, room_position.y + ROOM_SIZE.y - ROOM_MARGIN), "size": Vector2(ROOM_SIZE.x, ROOM_MARGIN), "normal": Vector2(0, -1)},  # Bottom
+		{"pos": Vector2(room_position.x + ROOM_MARGIN, room_position.y + ROOM_SIZE.y / 2), "size": Vector2(ROOM_MARGIN, ROOM_SIZE.y), "normal": Vector2(1, 0)},  # Left
+		{"pos": Vector2(room_position.x + ROOM_SIZE.x - ROOM_MARGIN, room_position.y + ROOM_SIZE.y / 2), "size": Vector2(ROOM_MARGIN, ROOM_SIZE.y), "normal": Vector2(-1, 0)}  # Right
 	]
 	
 	for wall_data in walls_data:

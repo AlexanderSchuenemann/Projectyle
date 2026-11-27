@@ -22,7 +22,7 @@ func _ready() -> void:
 	spawn_players()
 	print("PlayerManager: Ready! Spawned %d players" % players.size())
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	# Update is handled by GameManager
 	pass
 
@@ -55,7 +55,7 @@ func spawn_players() -> void:
 		
 		print("✓ Spawned Player %d (Team %d) at %s" % [i, player.team_id, player.position])
 
-func update_input(delta: float) -> void:
+func update_input(_delta: float) -> void:
 	# Read input for each player (only use built-in arrow keys + space for now)
 	# Player 1: Arrow Keys Up/Down/Left/Right, Space
 	# Players 2 & 3: Same for now (will add custom controls later)

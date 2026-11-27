@@ -21,11 +21,11 @@ func _ready() -> void:
 	
 	print("CameraController: Ready!")
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	# Update is handled by GameManager
 	pass
 
-func update_camera(delta: float) -> void:
+func update_camera(_delta: float) -> void:
 	if ball == null:
 		return
 	
